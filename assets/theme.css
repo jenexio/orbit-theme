@@ -91,3 +91,10 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
   .ob__pic { clip-path: none !important; }
   .ob__title span, .ob__body, .ob__actions { opacity: 1 !important; transform: none !important; }
 }
+
+/* Product page: the picture inside a gold orbit ring, words centred below. */
+.product[data-layout="centered"] .product__main { background: radial-gradient(circle at 50% 50%, var(--c-surface) 0 36%, transparent 36.3%); }
+.product[data-layout="centered"] .product__main::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: min(78%, 32rem); aspect-ratio: 1; translate: -50% -50%; border: 1px dashed color-mix(in srgb, var(--c-accent) 70%, transparent); border-radius: 50%; animation: or-spin 40s linear infinite; pointer-events: none; }
+.product[data-layout="centered"] .product__main img { position: relative; padding: 14%; }
+.product__price { justify-content: center; }
+@keyframes or-spin { to { rotate: 360deg; } }

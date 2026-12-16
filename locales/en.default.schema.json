@@ -142,6 +142,12 @@
       "gallery": "Thumbnails",
       "gallery_below": "Below the picture",
       "gallery_side": "Beside the picture",
+      "layout": "Page layout",
+      "layout_classic": "Picture, then the words",
+      "layout_reverse": "Words, then the picture",
+      "layout_grid": "Every picture large",
+      "layout_panel": "Words on a card",
+      "layout_centered": "One big picture above",
       "buy_now": "« Buy now » button",
       "whatsapp": "« Order on WhatsApp » button"
     },

@@ -142,6 +142,12 @@
       "gallery": "Miniatures",
       "gallery_below": "Sous l’image",
       "gallery_side": "À côté de l’image",
+      "layout": "Disposition de la page",
+      "layout_classic": "Image puis texte",
+      "layout_reverse": "Texte puis image",
+      "layout_grid": "Toutes les images en grand",
+      "layout_panel": "Texte sur une carte",
+      "layout_centered": "Une grande image au-dessus",
       "buy_now": "Bouton « Acheter maintenant »",
       "whatsapp": "Bouton « Commander sur WhatsApp »"
     },

@@ -10,7 +10,7 @@
   assign first_image = variant.featured_image | default: product.featured_image
   assign images = product.images
 -%}
-<section class="product page-width" data-gallery="{{ s.gallery }}">
+<section class="product page-width" data-gallery="{{ s.gallery }}" data-layout="{{ s.layout | default: 'classic' }}">
   {%- form 'product', product, id: 'product-form', class: 'product__grid' -%}
     <div class="product__media" data-jx-gallery>
       <div class="product__main" data-jx-lightbox-open="product-viewer">
@@ -126,6 +126,10 @@
   "name": "t:sections.main_product.name",
   "class": "section-main-product",
   "settings": [
+    { "type": "select", "id": "layout", "label": "t:sections.main_product.layout", "default": "classic",
+      "options": [{ "value": "classic", "label": "t:sections.main_product.layout_classic" }, { "value": "reverse", "label": "t:sections.main_product.layout_reverse" },
+                  { "value": "grid", "label": "t:sections.main_product.layout_grid" }, { "value": "panel", "label": "t:sections.main_product.layout_panel" },
+                  { "value": "centered", "label": "t:sections.main_product.layout_centered" }] },
     { "type": "select", "id": "gallery", "label": "t:sections.main_product.gallery", "default": "below",
       "options": [{ "value": "below", "label": "t:sections.main_product.gallery_below" }, { "value": "side", "label": "t:sections.main_product.gallery_side" }] },
     { "type": "checkbox", "id": "buy_now", "label": "t:sections.main_product.buy_now", "default": true },

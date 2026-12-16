@@ -142,6 +142,12 @@
       "gallery": "الصور المصغرة",
       "gallery_below": "تحت الصورة",
       "gallery_side": "بجانب الصورة",
+      "layout": "تخطيط الصفحة",
+      "layout_classic": "الصورة ثم النص",
+      "layout_reverse": "النص ثم الصورة",
+      "layout_grid": "كل الصور كبيرة",
+      "layout_panel": "النص على بطاقة",
+      "layout_centered": "صورة كبيرة في الأعلى",
       "buy_now": "زر «اشترِ الآن»",
       "whatsapp": "زر «اطلب عبر واتساب»"
     },
