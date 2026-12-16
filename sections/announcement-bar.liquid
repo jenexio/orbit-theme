@@ -1,0 +1,57 @@
+{%- comment -%}
+  A thin line above the header. One message stays still; several either rotate (the platform's
+  data-jx-slideshow) or run as a ticker (CSS only, still for visitors who ask for less motion).
+{%- endcomment -%}
+{%- assign messages = section.blocks -%}
+{%- assign fallback = 'announcement.default' | t -%}
+{%- if messages.size > 0 -%}
+<div class="announcement" data-style="{{ section.settings.style }}">
+  {%- if section.settings.style == 'ticker' -%}
+    <div class="announcement__ticker" aria-label="{{ 'general.announcements' | t }}">
+      {%- for n in (1..2) -%}
+        <div class="announcement__run"{% if n == 2 %} aria-hidden="true"{% endif %}>
+          {%- for block in messages -%}
+            <span class="announcement__item"{{ block.jx_attributes }}>{%- assign msg = block.settings.text | default: fallback -%}{% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ msg }}</a>{% else %}{{ msg }}{% endif %}</span>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="announcement__slides page-width" data-jx-slideshow data-jx-autoplay="5000">
+      {%- for block in messages -%}
+        <p class="announcement__slide" data-jx-slide{% if forloop.first %} data-active{% endif %}{{ block.jx_attributes }}>
+          {%- assign msg = block.settings.text | default: fallback -%}{% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ msg }}</a>{% else %}{{ msg }}{% endif %}
+        </p>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.announcement.name",
+  "class": "section-announcement",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select", "id": "style", "label": "t:sections.announcement.style", "default": "rotate",
+      "options": [
+        { "value": "rotate", "label": "t:sections.announcement.rotate" },
+        { "value": "ticker", "label": "t:sections.announcement.ticker" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "t:sections.announcement.message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "t:general.text" },
+        { "type": "url", "id": "link", "label": "t:general.link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:sections.announcement.name", "blocks": [{ "type": "message" }] }]
+}
+{% endschema %}

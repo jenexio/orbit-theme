@@ -1,0 +1,16 @@
+{
+    "sections": {
+        "main": {
+            "type": "main-about",
+            "settings": {}
+        },
+        "story": {
+            "type": "highlights",
+            "settings": {}
+        }
+    },
+    "order": [
+        "main",
+        "story"
+    ]
+}

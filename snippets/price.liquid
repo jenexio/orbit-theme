@@ -1,0 +1,8 @@
+{%- comment -%} A product's price: « from » when its options change it, the old price struck through. {%- endcomment -%}
+<span class="price{% if product.compare_at_price > product.price %} price--sale{% endif %}">
+  {%- if product.price_varies -%}<span class="price__from">{{ 'product.from' | t }}</span> {% endif -%}
+  <span class="price__now">{{ product.price | money }}</span>
+  {%- if product.compare_at_price > product.price -%}
+    <s class="price__was"><span class="visually-hidden">{{ 'product.regular_price' | t }}</span>{{ product.compare_at_price | money }}</s>
+  {%- endif -%}
+</span>

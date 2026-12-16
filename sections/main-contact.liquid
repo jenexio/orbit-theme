@@ -1,0 +1,82 @@
+{%- comment -%}
+  The contact page: the store's ways to reach it beside the platform's {% form 'contact' %}.
+  Every field is checked in the browser with the server's own rules and words before it is
+  sent (the platform fills each [data-jx-error-for]), then again on the server: a refused post
+  comes back with its errors under the fields and what was typed, a sent one with a thank-you.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign title = s.title
+  if title == blank
+    assign title = 'contact.title' | t
+  endif
+-%}
+<section class="section contact page-width">
+  <div class="contact__grid">
+    <div class="contact__intro">
+      <p class="eyebrow">{{ 'contact.eyebrow' | t }}</p>
+      <h1 class="h1">{{ title }}</h1>
+      <p class="muted">{% if s.text != blank %}{{ s.text }}{% else %}{{ 'contact.text' | t }}{% endif %}</p>
+      <ul class="contact__ways" role="list">
+        {%- if shop.phone != blank -%}<li>{% render 'icon', name: 'phone' %}<div><span class="muted">{{ 'form.phone' | t }}</span><a href="tel:{{ shop.phone | remove: ' ' }}" dir="ltr">{{ shop.phone }}</a></div></li>{%- endif -%}
+        {%- if shop.email != blank -%}<li>{% render 'icon', name: 'mail' %}<div><span class="muted">{{ 'form.email' | t }}</span><a href="mailto:{{ shop.email }}">{{ shop.email }}</a></div></li>{%- endif -%}
+        {%- if s.hours != blank -%}<li>{% render 'icon', name: 'clock' %}<div><span class="muted">{{ 'contact.hours' | t }}</span><span>{{ s.hours }}</span></div></li>{%- endif -%}
+        {%- if s.address != blank -%}<li>{% render 'icon', name: 'pin' %}<div><span class="muted">{{ 'contact.address' | t }}</span><span>{{ s.address }}</span></div></li>{%- endif -%}
+      </ul>
+    </div>
+
+    <div class="contact__card">
+      {%- form 'contact', id: 'contact-form', class: 'form', novalidate: 'novalidate' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-message form-message--success" role="status">{% render 'icon', name: 'check', size: 18 %}{{ 'contact.success' | t }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="form-message form-message--error" role="alert">{{ 'form.fix' | t }}</div>
+        {%- endif -%}
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="contact-name">{{ 'form.name' | t }} <span aria-hidden="true">*</span></label>
+            <input class="input" id="contact-name" type="text" name="{{ form.fields.name }}" value="{{ form.name }}" autocomplete="name" required aria-invalid="{% if form.errors contains 'name' %}true{% else %}false{% endif %}" aria-describedby="err-name">
+            <p class="field-error" id="err-name" data-jx-error-for="name" role="alert"{% unless form.errors contains 'name' %} hidden{% endunless %}>{% if form.errors contains 'name' %}{{ form.errors.translated_fields.name }} {{ form.errors.messages.name }}{% endif %}</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="contact-email">{{ 'form.email' | t }} <span aria-hidden="true">*</span></label>
+            <input class="input" id="contact-email" type="email" name="{{ form.fields.email }}" value="{{ form.email }}" autocomplete="email" required aria-invalid="{% if form.errors contains 'email' %}true{% else %}false{% endif %}" aria-describedby="err-email">
+            <p class="field-error" id="err-email" data-jx-error-for="email" role="alert"{% unless form.errors contains 'email' %} hidden{% endunless %}>{% if form.errors contains 'email' %}{{ form.errors.translated_fields.email }} {{ form.errors.messages.email }}{% endif %}</p>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="contact-phone">{{ 'form.phone' | t }}</label>
+            <input class="input" id="contact-phone" type="tel" name="{{ form.fields.phone }}" value="{{ form.phone }}" autocomplete="tel" dir="ltr" aria-invalid="{% if form.errors contains 'phone' %}true{% else %}false{% endif %}" aria-describedby="err-phone">
+            <p class="field-error" id="err-phone" data-jx-error-for="phone" role="alert"{% unless form.errors contains 'phone' %} hidden{% endunless %}>{% if form.errors contains 'phone' %}{{ form.errors.translated_fields.phone }} {{ form.errors.messages.phone }}{% endif %}</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="contact-subject">{{ 'form.subject' | t }}</label>
+            <input class="input" id="contact-subject" type="text" name="{{ form.fields.subject }}" value="{{ form.subject }}" aria-invalid="{% if form.errors contains 'subject' %}true{% else %}false{% endif %}" aria-describedby="err-subject">
+            <p class="field-error" id="err-subject" data-jx-error-for="subject" role="alert"{% unless form.errors contains 'subject' %} hidden{% endunless %}>{% if form.errors contains 'subject' %}{{ form.errors.translated_fields.subject }} {{ form.errors.messages.subject }}{% endif %}</p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="contact-message">{{ 'form.message' | t }} <span aria-hidden="true">*</span></label>
+          <textarea class="input" id="contact-message" name="{{ form.fields.message }}" rows="6" required aria-invalid="{% if form.errors contains 'body' %}true{% else %}false{% endif %}" aria-describedby="err-body">{{ form.body }}</textarea>
+          <p class="field-error" id="err-body" data-jx-error-for="body" role="alert"{% unless form.errors contains 'body' %} hidden{% endunless %}>{% if form.errors contains 'body' %}{{ form.errors.translated_fields.body }} {{ form.errors.messages.body }}{% endif %}</p>
+        </div>
+        <button class="button" type="submit">{{ 'contact.send' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_contact.name",
+  "class": "section-main-contact",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "textarea", "id": "text", "label": "t:general.text" },
+    { "type": "text", "id": "hours", "label": "t:sections.main_contact.hours" },
+    { "type": "text", "id": "address", "label": "t:sections.main_contact.address" }
+  ]
+}
+{% endschema %}

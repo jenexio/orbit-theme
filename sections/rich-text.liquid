@@ -1,0 +1,28 @@
+{%- comment -%} A short statement in large type, with an optional button. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="section rich-text" data-scheme="{{ s.scheme }}" data-align="{{ s.align }}">
+  <div class="page-width rich-text__inner">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    <p class="rich-text__statement">{% if s.text != blank %}{{ s.text }}{% else %}{{ 'rich_text.default' | t: shop: shop.name }}{% endif %}</p>
+    {%- if s.link != blank -%}<a class="button button--outline" href="{{ s.link }}">{% if s.button_label != blank %}{{ s.button_label }}{% else %}{{ 'general.learn_more' | t }}{% endif %}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rich_text.name",
+  "class": "section-rich-text",
+  "jx_category": "content",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "textarea", "id": "text", "label": "t:general.text" },
+    { "type": "url", "id": "link", "label": "t:general.link" },
+    { "type": "text", "id": "button_label", "label": "t:general.button_label" },
+    { "type": "select", "id": "align", "label": "t:general.align", "default": "center",
+      "options": [{ "value": "start", "label": "t:general.align_start" }, { "value": "center", "label": "t:general.align_center" }] },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.rich_text.name" }]
+}
+{% endschema %}

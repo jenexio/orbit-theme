@@ -1,0 +1,65 @@
+{%- comment -%}
+  The cart page. The lines sit in the platform's {% form 'cart' %}: a changed quantity or a
+  removed line is sent by the platform's script (data-jx-cart-*), and the server computes every
+  amount again. Amounts are printed as the checkout charges them (price_text, total_price_text).
+  In « Personnaliser » an empty cart shows two of the store's products (cart.sample).
+{%- endcomment -%}
+<section class="section cart page-width">
+  <header class="page-head"><h1 class="h1">{{ 'cart.title' | t }}</h1></header>
+  {%- if cart.item_count > 0 or cart.sample -%}
+    <div class="cart__grid">
+      {%- form 'cart', id: 'cart-form', class: 'cart__lines' -%}
+        {%- for item in cart.items -%}
+          <article class="cart-line" data-jx-cart-row data-key="{{ item.key }}">
+            <a class="cart-line__media" href="{{ item.url }}">
+              {%- if item.image != blank -%}<img src="{{ item.image | image_url }}" alt="" loading="lazy">{%- else -%}<span class="card__placeholder">{% render 'icon', name: 'bag', size: 24 %}</span>{%- endif -%}
+            </a>
+            <div class="cart-line__body">
+              <a class="cart-line__title" href="{{ item.url }}">{{ item.title }}</a>
+              {%- if item.options_with_values.size > 0 -%}
+                <p class="cart-line__options muted">{%- for o in item.options_with_values -%}{{ o.name }}: {{ o.value }}{% unless forloop.last %} · {% endunless %}{%- endfor -%}</p>
+              {%- endif -%}
+              <p class="cart-line__price muted">{{ item.price_text }}</p>
+              <div class="cart-line__row">
+                {%- if item.digital -%}
+                  <input type="hidden" name="{{ item.quantity_name }}" value="1"><span class="badge badge--muted">× 1</span>
+                {%- else -%}
+                  <div class="qty qty--small">
+                    <button class="qty__btn" type="button" data-jx-qty-minus aria-label="{{ 'product.less' | t }}">{% render 'icon', name: 'minus', size: 14 %}</button>
+                    <input class="qty__input" type="number" name="{{ item.quantity_name }}" value="{{ item.quantity_value }}" min="1" max="{{ item.quantity_max }}" required aria-label="{{ 'product.quantity' | t }}">
+                    <button class="qty__btn" type="button" data-jx-qty-plus aria-label="{{ 'product.more' | t }}">{% render 'icon', name: 'plus', size: 14 %}</button>
+                  </div>
+                {%- endif -%}
+                <button class="cart-line__remove" type="button" data-jx-cart-remove>{{ 'cart.remove' | t }}</button>
+              </div>
+            </div>
+            <p class="cart-line__total">{{ item.line_price_text }}</p>
+          </article>
+        {%- endfor -%}
+        <button class="button button--outline" type="submit" data-jx-cart-update>{{ 'cart.update' | t }}</button>
+      {%- endform -%}
+
+      <aside class="cart__summary">
+        <h2 class="h3">{{ 'cart.summary' | t }}</h2>
+        <dl class="cart__totals">
+          <div><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ cart.total_price_text }}</dd></div>
+        </dl>
+        <p class="muted cart__note">{{ 'cart.note' | t }}</p>
+        <a class="button button--block" href="{{ cart.checkout_url }}">{{ 'cart.checkout' | t }}</a>
+        {%- if cart.whatsapp_url != blank -%}<a class="button button--ghost button--block" href="{{ cart.whatsapp_url }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp', size: 18 %}{{ 'cart.whatsapp' | t }}</a>{%- endif -%}
+        {%- if cart.payment_types.size > 0 -%}<p class="cart__pay muted">{% render 'icon', name: 'shield', size: 16 %}{{ cart.payment_types | map: 'name' | join: ' · ' }}</p>{%- endif -%}
+        <a class="link-arrow" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>
+      </aside>
+    </div>
+  {%- else -%}
+    <div class="empty-state">
+      {% render 'icon', name: 'bag', size: 40 %}
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "t:sections.main_cart.name", "class": "section-main-cart", "settings": [] }
+{% endschema %}

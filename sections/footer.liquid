@@ -1,0 +1,87 @@
+{%- comment -%}
+  The footer: the store's words and social links, two menus (the second one is the store's
+  policies when none is picked), how to reach the store, the ways to pay it offers today, and
+  the copyright line.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign about = s.text
+  if about == blank
+    assign about = shop.about | strip_html | truncatewords: 26
+  endif
+  if about == blank
+    assign about = 'footer.about' | t: shop: shop.name
+  endif
+-%}
+<footer class="site-footer" data-scheme="{{ s.scheme }}">
+  <div class="page-width site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__name" href="{{ routes.root_url }}">{{ shop.name }}</a>
+      <p>{{ about }}</p>
+      {%- assign social = shop.social -%}
+      {%- if social != blank -%}
+        <ul class="social" role="list">
+          {%- for pair in social -%}
+            {%- if pair[1] != blank -%}<li><a href="{{ pair[1] }}" target="_blank" rel="noopener" aria-label="{{ pair[0] | capitalize }}">{% render 'icon', name: pair[0], size: 18 %}</a></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <nav class="site-footer__col" aria-label="{{ 'footer.shop' | t }}">
+      <p class="site-footer__title">{% if s.menu.title != blank %}{{ s.menu.title }}{% else %}{{ 'footer.shop' | t }}{% endif %}</p>
+      <ul role="list">
+        {%- if s.menu.links.size > 0 -%}
+          {%- for link in s.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.all_products_collection_url }}">{{ 'footer.all_products' | t }}</a></li>
+          <li><a href="{{ routes.about_url }}">{{ 'footer.about_us' | t }}</a></li>
+          <li><a href="{{ routes.contact_url }}">{{ 'footer.contact' | t }}</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="{{ 'footer.help' | t }}">
+      <p class="site-footer__title">{% if s.menu_2.title != blank %}{{ s.menu_2.title }}{% else %}{{ 'footer.help' | t }}{% endif %}</p>
+      <ul role="list">
+        {%- if s.menu_2.links.size > 0 -%}
+          {%- for link in s.menu_2.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- else -%}
+          {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <p class="site-footer__title">{{ 'footer.contact' | t }}</p>
+      <ul class="site-footer__contact" role="list">
+        {%- if shop.phone != blank -%}<li>{% render 'icon', name: 'phone', size: 16 %}<a href="tel:{{ shop.phone | remove: ' ' }}" dir="ltr">{{ shop.phone }}</a></li>{%- endif -%}
+        {%- if shop.email != blank -%}<li>{% render 'icon', name: 'mail', size: 16 %}<a href="mailto:{{ shop.email }}">{{ shop.email }}</a></li>{%- endif -%}
+        <li>{% render 'icon', name: 'chat', size: 16 %}<a href="{{ routes.contact_url }}">{{ 'footer.write_us' | t }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-width site-footer__bottom">
+    <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    {%- if shop.payment_types.size > 0 -%}
+      <ul class="pay-list" role="list" aria-label="{{ 'footer.payments' | t }}">
+        {%- for p in shop.payment_types -%}<li>{{ p.name }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "class": "section-footer",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "t:sections.footer.text" },
+    { "type": "link_list", "id": "menu", "label": "t:sections.footer.menu", "default": "footer" },
+    { "type": "link_list", "id": "menu_2", "label": "t:sections.footer.menu_2" },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "dark",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ]
+}
+{% endschema %}

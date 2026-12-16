@@ -1,0 +1,213 @@
+{
+  "general": {
+    "skip": "Aller au contenu",
+    "page": "Page {{ page }}",
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "home": "Accueil",
+    "breadcrumb": "Fil d’Ariane",
+    "pagination": "Pages",
+    "learn_more": "En savoir plus",
+    "announcements": "Annonces"
+  },
+  "announcement": {
+    "default": "Livraison partout au Maroc · Paiement à la livraison"
+  },
+  "header": {
+    "menu": "Menu",
+    "main_menu": "Menu principal",
+    "search": "Rechercher",
+    "search_placeholder": "Que cherchez-vous ?",
+    "language": "Langue",
+    "account": "Mon compte",
+    "sign_in": "Se connecter",
+    "cart": "Panier",
+    "view_all": "Tout voir"
+  },
+  "slideshow": {
+    "label": "Mises en avant",
+    "empty_title": "Bienvenue dans notre boutique",
+    "shop_all": "Voir la boutique",
+    "view_product": "Voir le produit",
+    "discover": "Découvrir"
+  },
+  "featured": {
+    "title": "Nouveautés",
+    "sale_title": "Petits prix",
+    "more_title": "À découvrir aussi",
+    "view_all": "Tout voir",
+    "empty": "Les produits de la boutique apparaîtront ici."
+  },
+  "collections": {
+    "title": "Nos catégories",
+    "view_all": "Toutes les catégories",
+    "count": {
+      "zero": "Bientôt",
+      "one": "{{ count }} produit",
+      "other": "{{ count }} produits"
+    },
+    "empty": "Créez vos catégories dans Catalogue → Catégories : elles apparaîtront ici."
+  },
+  "story": {
+    "title": "Fait avec soin, livré avec attention",
+    "text": "Chez {{ shop }}, chaque pièce est choisie pour durer. Nous préparons chaque commande à la main et vous accompagnons jusqu’à la livraison."
+  },
+  "highlights": {
+    "delivery": "Livraison rapide dans tout le pays",
+    "payment": "Paiement sécurisé ou à la livraison",
+    "returns": "Échange simple sous 7 jours",
+    "support": "Service client à votre écoute"
+  },
+  "testimonials": {
+    "title": "Ils nous font confiance",
+    "rating": "Note : {{ rating }} sur 5",
+    "empty": "Ajoutez des témoignages dans Marketing → Témoignages."
+  },
+  "newsletter": {
+    "title": "Restez informé",
+    "text": "Nouveautés, offres et conseils, une fois par mois. Rien de plus.",
+    "placeholder": "Votre adresse e-mail",
+    "submit": "S’inscrire",
+    "success": "Merci, votre inscription est confirmée.",
+    "note": "Désinscription en un clic, à tout moment."
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "more": "Une autre question ?",
+    "contact": "Écrivez-nous",
+    "q1": "Quels sont les délais de livraison ?",
+    "a1": "Nous expédions sous 24 à 48 h. La livraison prend ensuite 2 à 5 jours ouvrés selon votre ville.",
+    "q2": "Puis-je payer à la livraison ?",
+    "a2": "Oui, lorsque la boutique le propose : vous réglez en espèces au livreur. Les moyens de paiement disponibles s’affichent au moment de la commande.",
+    "q3": "Comment échanger un article ?",
+    "a3": "Contactez-nous dans les 7 jours suivant la réception avec votre numéro de commande. L’article doit être neuf et dans son emballage.",
+    "q4": "Comment suivre ma commande ?",
+    "a4": "Vous recevez une confirmation par e-mail ou par téléphone, puis un appel du livreur le jour de la livraison."
+  },
+  "rich_text": {
+    "default": "{{ shop }} sélectionne des produits utiles et bien faits, à des prix justes."
+  },
+  "marquee": {
+    "one": "Nouvelle collection",
+    "two": "Livraison dans tout le pays",
+    "three": "Paiement à la livraison"
+  },
+  "banner": {
+    "eyebrow": "À la une",
+    "cta": "Découvrir"
+  },
+  "spotlight": {
+    "eyebrow": "Coup de cœur"
+  },
+  "product": {
+    "from": "À partir de",
+    "regular_price": "Prix habituel",
+    "sold_out": "Épuisé",
+    "buy_now": "Acheter maintenant",
+    "choose": "Choisir",
+    "view": "Voir",
+    "details": "Voir le détail",
+    "image": "Photo {{ n }}",
+    "in_stock": "En stock, prêt à partir",
+    "only_left": {
+      "one": "Plus qu’un en stock",
+      "other": "Plus que {{ count }} en stock"
+    },
+    "quantity": "Quantité",
+    "less": "Diminuer",
+    "more": "Augmenter",
+    "add_to_cart": "Ajouter au panier",
+    "whatsapp": "Commander sur WhatsApp",
+    "description": "Description",
+    "shipping": "Livraison et échanges",
+    "shipping_text": "Expédition sous 24 à 48 h, livraison en 2 à 5 jours ouvrés. Échange possible sous 7 jours si l’article est neuf."
+  },
+  "related": {
+    "title": "Vous aimerez aussi"
+  },
+  "collection": {
+    "all": "Tous les produits",
+    "count": {
+      "zero": "Aucun produit",
+      "one": "{{ count }} produit",
+      "other": "{{ count }} produits"
+    },
+    "empty": "Aucun produit dans cette catégorie pour le moment."
+  },
+  "search": {
+    "title": "Recherche",
+    "count": {
+      "zero": "Aucun résultat pour « {{ terms }} »",
+      "one": "{{ count }} résultat pour « {{ terms }} »",
+      "other": "{{ count }} résultats pour « {{ terms }} »"
+    },
+    "none": "Essayez un autre mot ou parcourez la boutique.",
+    "pages": "Pages"
+  },
+  "about": {
+    "since": "Depuis {{ year }}",
+    "default": "{{ shop }} est née d’une idée simple : proposer des produits que nous utilisons nous-mêmes, avec un service proche et honnête."
+  },
+  "not_found": {
+    "title": "Cette page n’existe pas",
+    "text": "Le lien est peut-être ancien. Cherchez un produit ou revenez à la boutique."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Parlons-en",
+    "text": "Une question sur un produit ou une commande ? Nous répondons en général le jour même.",
+    "hours": "Horaires",
+    "address": "Adresse",
+    "send": "Envoyer le message",
+    "success": "Merci, votre message est bien envoyé. Nous revenons vers vous très vite."
+  },
+  "form": {
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "subject": "Sujet",
+    "message": "Message",
+    "fix": "Vérifiez les champs signalés ci-dessous."
+  },
+  "cart": {
+    "title": "Votre panier",
+    "remove": "Retirer",
+    "update": "Mettre à jour",
+    "summary": "Récapitulatif",
+    "subtotal": "Sous-total",
+    "note": "Livraison et taxes calculées à l’étape suivante.",
+    "checkout": "Passer la commande",
+    "whatsapp": "Commander sur WhatsApp",
+    "continue": "Continuer mes achats",
+    "empty": "Votre panier est vide."
+  },
+  "footer": {
+    "about": "{{ shop }} : une sélection soignée, livrée chez vous.",
+    "shop": "Boutique",
+    "help": "Aide",
+    "all_products": "Tous les produits",
+    "about_us": "À propos",
+    "contact": "Contact",
+    "write_us": "Nous écrire",
+    "payments": "Moyens de paiement"
+  },
+  "volt": {
+    "in_stock": "En stock"
+  },
+  "bento": {
+    "title": "Tout pour votre quotidien",
+    "text": "Chez {{ shop }}, chaque produit est choisi pour durer et livré avec soin."
+  },
+  "split": {
+    "lookbook": "Nos pièces du moment"
+  },
+  "orbit": {
+    "title": "Choisis pour durer"
+  },
+  "dune": {
+    "badge": "Fait avec soin · Livré chez vous · ",
+    "scroll": "Défiler",
+    "from": "Dès"
+  }
+}

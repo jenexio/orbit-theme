@@ -1,0 +1,11 @@
+{%- comment -%} A custom page: its title and its text, in a reading column. {%- endcomment -%}
+<section class="section page-width page-content">
+  <header class="page-head page-head--narrow">
+    <h1 class="h1">{{ page.title }}</h1>
+  </header>
+  <div class="rte reading">{{ page.content }}</div>
+</section>
+
+{% schema %}
+{ "name": "t:sections.main_page.name", "class": "section-main-page", "settings": [] }
+{% endschema %}

@@ -1,0 +1,213 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "page": "Page {{ page }}",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pages",
+    "learn_more": "Learn more",
+    "announcements": "Announcements"
+  },
+  "announcement": {
+    "default": "Delivery across the country · Pay on delivery"
+  },
+  "header": {
+    "menu": "Menu",
+    "main_menu": "Main menu",
+    "search": "Search",
+    "search_placeholder": "What are you looking for?",
+    "language": "Language",
+    "account": "My account",
+    "sign_in": "Sign in",
+    "cart": "Cart",
+    "view_all": "View all"
+  },
+  "slideshow": {
+    "label": "Highlights",
+    "empty_title": "Welcome to our store",
+    "shop_all": "Shop all",
+    "view_product": "View product",
+    "discover": "Discover"
+  },
+  "featured": {
+    "title": "New arrivals",
+    "sale_title": "On sale",
+    "more_title": "More to discover",
+    "view_all": "View all",
+    "empty": "The store's products will show here."
+  },
+  "collections": {
+    "title": "Shop by category",
+    "view_all": "All categories",
+    "count": {
+      "zero": "Coming soon",
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "empty": "Create your categories in Catalogue → Categories: they will show here."
+  },
+  "story": {
+    "title": "Made with care, delivered with attention",
+    "text": "At {{ shop }}, every piece is chosen to last. We prepare each order by hand and stay with you until it is delivered."
+  },
+  "highlights": {
+    "delivery": "Fast delivery nationwide",
+    "payment": "Secure payment or cash on delivery",
+    "returns": "Easy exchange within 7 days",
+    "support": "Customer service that listens"
+  },
+  "testimonials": {
+    "title": "What our customers say",
+    "rating": "Rated {{ rating }} out of 5",
+    "empty": "Add testimonials in Marketing → Testimonials."
+  },
+  "newsletter": {
+    "title": "Stay in the loop",
+    "text": "New arrivals, offers and tips, once a month. Nothing more.",
+    "placeholder": "Your email address",
+    "submit": "Subscribe",
+    "success": "Thank you, you are subscribed.",
+    "note": "Unsubscribe in one click, any time."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "more": "Another question?",
+    "contact": "Write to us",
+    "q1": "How long does delivery take?",
+    "a1": "We ship within 24 to 48 hours. Delivery then takes 2 to 5 working days depending on your city.",
+    "q2": "Can I pay on delivery?",
+    "a2": "Yes, when the store offers it: you pay the courier in cash. The available ways to pay are shown when you order.",
+    "q3": "How do I exchange an item?",
+    "a3": "Contact us within 7 days of receiving it with your order number. The item must be new and in its packaging.",
+    "q4": "How do I track my order?",
+    "a4": "You get a confirmation by email or phone, then a call from the courier on delivery day."
+  },
+  "rich_text": {
+    "default": "{{ shop }} picks useful, well-made products at fair prices."
+  },
+  "marquee": {
+    "one": "New collection",
+    "two": "Nationwide delivery",
+    "three": "Pay on delivery"
+  },
+  "banner": {
+    "eyebrow": "Featured",
+    "cta": "Discover"
+  },
+  "spotlight": {
+    "eyebrow": "Our pick"
+  },
+  "product": {
+    "from": "From",
+    "regular_price": "Regular price",
+    "sold_out": "Sold out",
+    "buy_now": "Buy now",
+    "choose": "Choose",
+    "view": "View",
+    "details": "See details",
+    "image": "Picture {{ n }}",
+    "in_stock": "In stock, ready to ship",
+    "only_left": {
+      "one": "Only one left",
+      "other": "Only {{ count }} left"
+    },
+    "quantity": "Quantity",
+    "less": "Decrease",
+    "more": "Increase",
+    "add_to_cart": "Add to cart",
+    "whatsapp": "Order on WhatsApp",
+    "description": "Description",
+    "shipping": "Delivery and exchanges",
+    "shipping_text": "Shipped within 24 to 48 hours, delivered in 2 to 5 working days. Exchange within 7 days if the item is new."
+  },
+  "related": {
+    "title": "You may also like"
+  },
+  "collection": {
+    "all": "All products",
+    "count": {
+      "zero": "No products",
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "empty": "No products in this category yet."
+  },
+  "search": {
+    "title": "Search",
+    "count": {
+      "zero": "No results for “{{ terms }}”",
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "none": "Try another word or browse the store.",
+    "pages": "Pages"
+  },
+  "about": {
+    "since": "Since {{ year }}",
+    "default": "{{ shop }} started from a simple idea: offer products we use ourselves, with close and honest service."
+  },
+  "not_found": {
+    "title": "This page does not exist",
+    "text": "The link may be old. Search for a product or go back to the store."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let’s talk",
+    "text": "A question about a product or an order? We usually answer the same day.",
+    "hours": "Hours",
+    "address": "Address",
+    "send": "Send message",
+    "success": "Thank you, your message was sent. We will get back to you soon."
+  },
+  "form": {
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "subject": "Subject",
+    "message": "Message",
+    "fix": "Please check the fields marked below."
+  },
+  "cart": {
+    "title": "Your cart",
+    "remove": "Remove",
+    "update": "Update",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "note": "Delivery and taxes are worked out at the next step.",
+    "checkout": "Check out",
+    "whatsapp": "Order on WhatsApp",
+    "continue": "Continue shopping",
+    "empty": "Your cart is empty."
+  },
+  "footer": {
+    "about": "{{ shop }}: a careful selection, delivered to you.",
+    "shop": "Shop",
+    "help": "Help",
+    "all_products": "All products",
+    "about_us": "About us",
+    "contact": "Contact",
+    "write_us": "Write to us",
+    "payments": "Ways to pay"
+  },
+  "volt": {
+    "in_stock": "In stock"
+  },
+  "bento": {
+    "title": "Everything for your every day",
+    "text": "At {{ shop }}, every product is picked to last and delivered with care."
+  },
+  "split": {
+    "lookbook": "Pieces of the moment"
+  },
+  "orbit": {
+    "title": "Chosen to last"
+  },
+  "dune": {
+    "badge": "Made with care · Delivered to you · ",
+    "scroll": "Scroll",
+    "from": "From"
+  }
+}

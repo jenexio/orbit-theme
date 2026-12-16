@@ -1,0 +1,38 @@
+{%- comment -%} Under a product: more of its category (the product itself left out). {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = product.collection | default: collections['all']
+  assign title = s.title
+  if title == blank
+    assign title = 'related.title' | t
+  endif
+  assign shown = 0
+-%}
+<section class="section related" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    {% render 'section-heading', title: title %}
+    <ul class="product-grid product-grid--row" style="--cols: 4;" role="list">
+      {%- for p in source.products -%}
+        {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
+        {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li>{% render 'product-card', product: p %}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.related.name",
+  "class": "section-related",
+  "jx_category": "products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.related.name" }]
+}
+{% endschema %}

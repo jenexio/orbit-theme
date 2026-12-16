@@ -1,0 +1,39 @@
+{%- comment -%}
+  One product in a grid or a row: its picture (the second one shows on hover), sale and sold-out
+  badges, title and price. « Achat rapide » (theme setting) adds the platform's one-click buy for a
+  product without options; a product with options links to its page.
+{%- endcomment -%}
+{%- liquid
+  assign image = product.featured_image
+  assign second = product.images[1]
+  assign heading = heading_tag | default: 'h3'
+-%}
+<article class="card">
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if image != blank -%}
+      <img class="card__img" src="{{ image | image_url }}" alt="" loading="lazy">
+      {%- if second != blank and settings.card_hover -%}<img class="card__img card__img--hover" src="{{ second | image_url }}" alt="" loading="lazy">{%- endif -%}
+    {%- else -%}
+      <span class="card__placeholder">{% render 'icon', name: 'bag', size: 32 %}</span>
+    {%- endif -%}
+    <span class="card__badges">
+      {%- unless product.available -%}<span class="badge badge--muted">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
+      {%- if product.available and product.compare_at_price > product.price -%}<span class="badge badge--sale">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+    </span>
+  </a>
+  <div class="card__body">
+    <{{ heading }} class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></{{ heading }}>
+    {% render 'price', product: product %}
+  </div>
+  {%- if settings.quick_buy -%}
+    <div class="card__actions">
+      {%- if product.available and product.requires_selection == false -%}
+        {%- form 'product_card', product -%}
+          <button class="button button--small button--block" type="submit">{{ 'product.buy_now' | t }}</button>
+        {%- endform -%}
+      {%- else -%}
+        <a class="button button--small button--outline button--block" href="{{ product.url }}">{% if product.available %}{{ 'product.choose' | t }}{% else %}{{ 'product.view' | t }}{% endif %}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</article>

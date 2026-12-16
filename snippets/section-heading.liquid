@@ -1,0 +1,10 @@
+{%- comment -%} A section's eyebrow, title and link, shared by every section that has one. {%- endcomment -%}
+{%- if title != blank or eyebrow != blank -%}
+<div class="section-heading{% if center %} section-heading--center{% endif %}">
+  <div>
+    {%- if eyebrow != blank -%}<p class="eyebrow">{{ eyebrow }}</p>{%- endif -%}
+    {%- if title != blank -%}<h2 class="h2">{{ title }}</h2>{%- endif -%}
+  </div>
+  {%- if link != blank and link_label != blank -%}<a class="link-arrow" href="{{ link }}">{{ link_label }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>{%- endif -%}
+</div>
+{%- endif -%}

@@ -1,0 +1,56 @@
+{%- comment -%}
+  The newsletter sign-up: the platform's {% form 'customer' %}. The address is checked in the
+  browser with the server's own rules and words before it is sent (the platform fills
+  [data-jx-error-for="email"]), and again on the server; a refused address comes back with its
+  reason, a sent one with a thank-you.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign title = s.title
+  if title == blank
+    assign title = 'newsletter.title' | t
+  endif
+  assign text = s.text
+  if text == blank
+    assign text = 'newsletter.text' | t
+  endif
+-%}
+<section class="section newsletter" data-scheme="{{ s.scheme }}">
+  <div class="page-width newsletter__inner">
+    <div class="newsletter__copy">
+      <h2 class="h2">{{ title }}</h2>
+      <p>{{ text }}</p>
+    </div>
+    {%- form 'customer', id: 'newsletter-form', class: 'newsletter__form', novalidate: 'novalidate' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="form-message form-message--success" role="status">{% render 'icon', name: 'check', size: 18 %}{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        <div class="newsletter__field">
+          <label class="visually-hidden" for="newsletter-email">{{ 'form.email' | t }}</label>
+          <input class="input" id="newsletter-email" type="email" name="contact[email]" value="{{ form.email }}" placeholder="{{ 'newsletter.placeholder' | t }}" autocomplete="email" required aria-invalid="{% if form.errors contains 'email' %}true{% else %}false{% endif %}" aria-describedby="newsletter-error">
+          <button class="button" type="submit">{{ 'newsletter.submit' | t }}</button>
+        </div>
+        <p class="field-error" id="newsletter-error" data-jx-error-for="email" role="alert"{% unless form.errors contains 'email' %} hidden{% endunless %}>
+          {%- if form.errors contains 'email' -%}{{ form.errors.translated_fields.email }} {{ form.errors.messages.email }}{%- endif -%}
+        </p>
+        <p class="newsletter__note">{{ 'newsletter.note' | t }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.newsletter.name",
+  "class": "section-newsletter",
+  "jx_category": "content",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "textarea", "id": "text", "label": "t:general.text" },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "dark",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.newsletter.name" }]
+}
+{% endschema %}

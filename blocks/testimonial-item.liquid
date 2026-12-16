@@ -1,0 +1,13 @@
+{%- comment -%} A review added in « Personnaliser » (data only: drawn like the store's testimonials). {%- endcomment -%}
+{% schema %}
+{
+  "name": "t:items.testimonial",
+  "jx_item": { "of": "testimonials", "fields": { "name": "name", "avatar": "avatar", "text": "text", "rating": "rating" } },
+  "settings": [
+    { "type": "text", "id": "name", "label": "t:general.name" },
+    { "type": "image_picker", "id": "avatar", "label": "t:general.image" },
+    { "type": "textarea", "id": "text", "label": "t:general.text" },
+    { "type": "range", "id": "rating", "label": "t:items.rating", "min": 1, "max": 5, "step": 1, "default": 5 }
+  ]
+}
+{% endschema %}

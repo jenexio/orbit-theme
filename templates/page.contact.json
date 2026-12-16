@@ -1,0 +1,18 @@
+{
+    "sections": {
+        "main": {
+            "type": "main-contact",
+            "settings": {}
+        },
+        "faq": {
+            "type": "faq",
+            "settings": {
+                "scheme": "base"
+            }
+        }
+    },
+    "order": [
+        "main",
+        "faq"
+    ]
+}

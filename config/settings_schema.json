@@ -1,0 +1,276 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Orbit",
+    "theme_version": "1.0.0",
+    "theme_author": "Jenexio",
+    "theme_documentation_url": "https://developers.jenexio.com/themes",
+    "theme_support_url": "https://github.com/jenexio"
+  },
+  {
+    "name": "t:settings.colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "t:settings.background",
+        "default": "#0f2a2b"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "t:settings.surface",
+        "default": "#163637"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "t:settings.text",
+        "default": "#f1ece2"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "t:settings.muted",
+        "default": "#a9b5ae"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "t:settings.border",
+        "default": "#2b4a4a"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "t:settings.accent",
+        "default": "#d8b46a"
+      },
+      {
+        "type": "color",
+        "id": "color_on_accent",
+        "label": "t:settings.on_accent",
+        "default": "#0f2a2b"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "t:settings.sale",
+        "default": "#d8b46a"
+      },
+      {
+        "type": "color",
+        "id": "color_dark",
+        "label": "t:settings.dark",
+        "default": "#0a1f20"
+      },
+      {
+        "type": "color",
+        "id": "color_on_dark",
+        "label": "t:settings.on_dark",
+        "default": "#f1ece2"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "t:settings.heading_font",
+        "default": "cormorant"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "t:settings.body_font",
+        "default": "manrope"
+      },
+      {
+        "type": "font_picker",
+        "id": "arabic_heading_font",
+        "label": "t:settings.arabic_heading_font",
+        "default": "amiri"
+      },
+      {
+        "type": "font_picker",
+        "id": "arabic_body_font",
+        "label": "t:settings.arabic_body_font",
+        "default": "tajawal"
+      },
+      {
+        "type": "range",
+        "id": "heading_weight",
+        "label": "t:settings.heading_weight",
+        "min": 300,
+        "max": 800,
+        "step": 100,
+        "default": 500
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "t:settings.heading_scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 110
+      },
+      {
+        "type": "range",
+        "id": "heading_tracking",
+        "label": "t:settings.heading_tracking",
+        "min": -40,
+        "max": 120,
+        "step": 5,
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "heading_case",
+        "label": "t:settings.heading_case",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "t:settings.case_none"
+          },
+          {
+            "value": "upper",
+            "label": "t:settings.case_upper"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "t:settings.shapes",
+    "settings": [
+      {
+        "type": "range",
+        "id": "radius",
+        "label": "t:settings.radius",
+        "min": 0,
+        "max": 16,
+        "step": 1,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "t:settings.button_radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 999
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "t:settings.button_style",
+        "default": "solid",
+        "options": [
+          {
+            "value": "solid",
+            "label": "t:settings.button_solid"
+          },
+          {
+            "value": "outline",
+            "label": "t:settings.button_outline"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "t:settings.page_width",
+        "min": 1100,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      }
+    ]
+  },
+  {
+    "name": "t:settings.cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_style",
+        "label": "t:settings.card_style",
+        "default": "plain",
+        "options": [
+          {
+            "value": "plain",
+            "label": "t:settings.card_plain"
+          },
+          {
+            "value": "frame",
+            "label": "t:settings.card_frame"
+          },
+          {
+            "value": "panel",
+            "label": "t:settings.card_panel"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "card_ratio",
+        "label": "t:settings.card_ratio",
+        "default": "1 / 1",
+        "options": [
+          {
+            "value": "1 / 1",
+            "label": "t:settings.ratio_square"
+          },
+          {
+            "value": "4 / 5",
+            "label": "t:settings.ratio_portrait"
+          },
+          {
+            "value": "3 / 4",
+            "label": "t:settings.ratio_tall"
+          },
+          {
+            "value": "4 / 3",
+            "label": "t:settings.ratio_wide"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "card_hover",
+        "label": "t:settings.card_hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "quick_buy",
+        "label": "t:settings.quick_buy",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "cart_icon",
+        "label": "t:settings.cart_icon",
+        "default": "bag",
+        "options": [
+          {
+            "value": "bag",
+            "label": "t:settings.icon_bag"
+          },
+          {
+            "value": "cart",
+            "label": "t:settings.icon_cart"
+          }
+        ]
+      }
+    ]
+  }
+]

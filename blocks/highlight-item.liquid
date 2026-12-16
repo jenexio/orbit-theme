@@ -1,0 +1,21 @@
+{%- comment -%} A promise added in « Personnaliser » (data only: drawn like the store's highlights). {%- endcomment -%}
+{% schema %}
+{
+  "name": "t:items.highlight",
+  "jx_item": { "of": "highlights", "fields": { "icon": "icon", "title": "title" } },
+  "settings": [
+    { "type": "select", "id": "icon", "label": "t:general.icon", "default": "fa-truck-fast",
+      "options": [
+        { "value": "fa-truck-fast", "label": "t:items.icon_truck" },
+        { "value": "fa-shield-halved", "label": "t:items.icon_shield" },
+        { "value": "fa-rotate-left", "label": "t:items.icon_return" },
+        { "value": "fa-headset", "label": "t:items.icon_support" },
+        { "value": "fa-gift", "label": "t:items.icon_gift" },
+        { "value": "fa-leaf", "label": "t:items.icon_leaf" },
+        { "value": "fa-star", "label": "t:items.icon_star" },
+        { "value": "fa-circle-check", "label": "t:items.icon_check" }
+      ] },
+    { "type": "text", "id": "title", "label": "t:general.title" }
+  ]
+}
+{% endschema %}

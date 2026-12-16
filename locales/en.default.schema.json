@@ -1,0 +1,316 @@
+{
+  "general": {
+    "text": "Text",
+    "link": "Link",
+    "title": "Title",
+    "eyebrow": "Small line above the title",
+    "image": "Picture",
+    "product": "Product",
+    "name": "Name",
+    "icon": "Icon",
+    "button_label": "Button text",
+    "layout": "Layout",
+    "style": "Style",
+    "size": "Size",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "align": "Alignment",
+    "align_start": "Start",
+    "align_center": "Centre",
+    "scheme": "Colours",
+    "scheme_base": "Page",
+    "scheme_surface": "Light band",
+    "scheme_dark": "Dark band",
+    "scheme_accent": "Accent band"
+  },
+  "items": {
+    "slide": "Slide",
+    "category": "Tile",
+    "highlight": "Promise",
+    "testimonial": "Review",
+    "rating": "Rating",
+    "icon_truck": "Delivery",
+    "icon_shield": "Secure",
+    "icon_return": "Returns",
+    "icon_support": "Support",
+    "icon_gift": "Gift",
+    "icon_leaf": "Natural",
+    "icon_star": "Quality",
+    "icon_check": "Check"
+  },
+  "sections": {
+    "header": {
+      "name": "Header",
+      "logo": "Logo",
+      "logo_height": "Logo height",
+      "menu": "Menu",
+      "layout": "Layout",
+      "layout_start": "Logo at the start",
+      "layout_center": "Logo in the middle",
+      "layout_stacked": "Logo above the menu",
+      "sticky": "Stay at the top while scrolling",
+      "show_languages": "Language picker"
+    },
+    "announcement": {
+      "name": "Announcement bar",
+      "message": "Message",
+      "style": "Several messages",
+      "rotate": "One after the other",
+      "ticker": "Running line"
+    },
+    "slideshow": {
+      "name": "Slideshow",
+      "slides": "Slides",
+      "layout": "Layout",
+      "layout_full": "Full picture",
+      "layout_split": "Words beside the picture",
+      "layout_framed": "Framed picture",
+      "height": "Height",
+      "screen": "Whole screen",
+      "tone": "Text on the picture",
+      "tone_dark": "Light text, darkened picture",
+      "tone_light": "Dark text",
+      "eyebrow": "Small line above the titles",
+      "button_label": "Button text",
+      "autoplay": "Turn by itself",
+      "speed": "Time per slide"
+    },
+    "featured": {
+      "name": "Products",
+      "collection": "Category (empty: the whole shop)",
+      "limit": "Number of products",
+      "columns": "Per row",
+      "pick": "Which products",
+      "pick_new": "Newest first",
+      "pick_sale": "On sale only",
+      "pick_more": "Oldest first",
+      "grid": "Grid",
+      "row": "One row that scrolls"
+    },
+    "collection_list": {
+      "name": "Categories",
+      "items": "Tiles",
+      "limit": "At most",
+      "overlay": "Name on the picture",
+      "below": "Name below the picture",
+      "chips": "Buttons"
+    },
+    "media_text": {
+      "name": "Picture with text",
+      "side": "Picture side",
+      "side_start": "Start",
+      "side_end": "End"
+    },
+    "highlights": {
+      "name": "Promises",
+      "items": "Promises"
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "items": "Reviews"
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "faq": {
+      "name": "Questions",
+      "question": "Question",
+      "answer": "Answer"
+    },
+    "rich_text": {
+      "name": "Statement"
+    },
+    "marquee": {
+      "name": "Running words"
+    },
+    "banner": {
+      "name": "Picture banner",
+      "collection": "Product from (empty: the whole shop)"
+    },
+    "spotlight": {
+      "name": "Product in the spotlight"
+    },
+    "footer": {
+      "name": "Footer",
+      "text": "Words about the store",
+      "menu": "First menu",
+      "menu_2": "Second menu (empty: the policies)"
+    },
+    "main_product": {
+      "name": "Product",
+      "gallery": "Thumbnails",
+      "gallery_below": "Below the picture",
+      "gallery_side": "Beside the picture",
+      "buy_now": "« Buy now » button",
+      "whatsapp": "« Order on WhatsApp » button"
+    },
+    "related": {
+      "name": "Related products"
+    },
+    "main_collection": {
+      "name": "Category",
+      "per_page": "Products per page",
+      "chips": "Category buttons"
+    },
+    "main_search": {
+      "name": "Search"
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_about": {
+      "name": "About"
+    },
+    "main_404": {
+      "name": "Page not found"
+    },
+    "main_cart": {
+      "name": "Cart"
+    },
+    "main_contact": {
+      "name": "Contact",
+      "hours": "Hours",
+      "address": "Address"
+    },
+    "motion": {
+      "label": "Slide animation",
+      "rise": "Picture rises in an arch",
+      "curtain": "Curtain from the side",
+      "zoom": "Slow zoom"
+    },
+    "shape": {
+      "label": "Picture shape",
+      "arch": "Arch",
+      "round": "Circle",
+      "blob": "Pebble",
+      "square": "Straight"
+    },
+    "wave": {
+      "label": "Wave under the section"
+    },
+    "badge": {
+      "label": "Turning badge text"
+    },
+    "story": {
+      "name": "Story with a pebble picture"
+    },
+    "rail": {
+      "name": "Products in arches"
+    },
+    "reviews": {
+      "name": "Floating reviews"
+    },
+    "kasbah_gate": {
+      "name": "Kasbah doors slider"
+    },
+    "kasbah_mosaic": {
+      "name": "Product mosaic",
+      "big_first": "First product in a large tile"
+    },
+    "edge": {
+      "scallop": "Scalloped edge under the section",
+      "slant": "Slanted edge under the section",
+      "lines": "Thinning lines under the section",
+      "zigzag": "Zigzag edge under the section"
+    },
+    "volt_charge": {
+      "name": "Volt blade slider"
+    },
+    "volt_grid": {
+      "name": "Numbered product panels"
+    },
+    "petal_bloom": {
+      "name": "Petal bloom slider"
+    },
+    "petal_shelf": {
+      "name": "Products on pastel circles"
+    },
+    "bento_accordion": {
+      "name": "Bento opening tiles"
+    },
+    "bento_board": {
+      "name": "Bento board"
+    },
+    "deck_pile": {
+      "name": "Deck card pile slider"
+    },
+    "deck_fan": {
+      "name": "Hand of product cards"
+    },
+    "split_hero": {
+      "name": "Split screen slider"
+    },
+    "split_lookbook": {
+      "name": "Lookbook"
+    },
+    "orbit_hero": {
+      "name": "Orbit circle slider"
+    },
+    "orbit_ring": {
+      "name": "Products in orbit"
+    },
+    "shutter_hero": {
+      "name": "Shutter blind slider"
+    },
+    "shutter_index": {
+      "name": "Product index list"
+    },
+    "ruban_hero": {
+      "name": "Ruban ribbon slider"
+    },
+    "ruban_stack": {
+      "name": "Products stacking on scroll"
+    },
+    "dune_hero": {
+      "name": "Dune slider",
+      "fill": "Fill up to this many slides with the newest products"
+    }
+  },
+  "settings": {
+    "colors": "Colours",
+    "background": "Page",
+    "surface": "Light bands and panels",
+    "text": "Text",
+    "muted": "Secondary text",
+    "border": "Lines",
+    "accent": "Buttons and accent",
+    "on_accent": "Text on buttons",
+    "sale": "Sale price",
+    "dark": "Dark bands",
+    "on_dark": "Text on dark bands",
+    "typography": "Typography",
+    "heading_font": "Titles",
+    "body_font": "Text",
+    "arabic_heading_font": "Titles in Arabic",
+    "arabic_body_font": "Text in Arabic",
+    "heading_weight": "Title weight",
+    "heading_scale": "Title size",
+    "heading_tracking": "Title letter spacing",
+    "heading_case": "Title letters",
+    "case_none": "As written",
+    "case_upper": "Capitals",
+    "shapes": "Shapes",
+    "radius": "Corner of pictures and panels",
+    "button_radius": "Corner of buttons",
+    "button_style": "Buttons",
+    "button_solid": "Filled",
+    "button_outline": "Outlined",
+    "page_width": "Page width",
+    "cards": "Product cards",
+    "card_style": "Card",
+    "card_plain": "Picture only",
+    "card_frame": "Outlined",
+    "card_panel": "On a panel",
+    "card_ratio": "Picture shape",
+    "ratio_square": "Square",
+    "ratio_portrait": "Portrait",
+    "ratio_tall": "Tall",
+    "ratio_wide": "Wide",
+    "card_hover": "Second picture on hover",
+    "quick_buy": "Buy from the card",
+    "cart_icon": "Cart icon",
+    "icon_bag": "Bag",
+    "icon_cart": "Trolley"
+  }
+}

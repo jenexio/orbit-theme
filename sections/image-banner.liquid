@@ -1,0 +1,47 @@
+{%- comment -%}
+  A wide picture with an offer or a message on it. Without a picture of the seller's, the
+  newest product of the chosen category (or of the shop) fills it, with its name and price.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection | default: collections['all']
+  assign p = source.products.first
+  assign image = s.image | default: p.featured_image
+  assign title = s.title | default: p.title
+  assign link = s.link | default: p.url
+-%}
+<section class="section banner" data-align="{{ s.align }}" data-tone="{{ s.tone }}">
+  <div class="page-width">
+    <div class="banner__frame">
+      {%- if image != blank -%}<img class="banner__img" src="{{ image | image_url }}" alt="" loading="lazy">{%- endif -%}
+      <div class="banner__content">
+        <p class="eyebrow">{% if s.eyebrow != blank %}{{ s.eyebrow }}{% else %}{{ 'banner.eyebrow' | t }}{% endif %}</p>
+        <h2 class="h-display">{{ title }}</h2>
+        {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- elsif s.image == blank and p -%}<p>{% render 'price', product: p %}</p>{%- endif -%}
+        {%- if link != blank -%}<a class="button" href="{{ link }}">{% if s.button_label != blank %}{{ s.button_label }}{% else %}{{ 'banner.cta' | t }}{% endif %}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.banner.name",
+  "class": "section-banner",
+  "jx_category": "hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:general.image" },
+    { "type": "collection", "id": "collection", "label": "t:sections.banner.collection" },
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "textarea", "id": "text", "label": "t:general.text" },
+    { "type": "url", "id": "link", "label": "t:general.link" },
+    { "type": "text", "id": "button_label", "label": "t:general.button_label" },
+    { "type": "select", "id": "align", "label": "t:general.align", "default": "start",
+      "options": [{ "value": "start", "label": "t:general.align_start" }, { "value": "center", "label": "t:general.align_center" }] },
+    { "type": "select", "id": "tone", "label": "t:sections.slideshow.tone", "default": "dark",
+      "options": [{ "value": "dark", "label": "t:sections.slideshow.tone_dark" }, { "value": "light", "label": "t:sections.slideshow.tone_light" }] }
+  ],
+  "presets": [{ "name": "t:sections.banner.name" }]
+}
+{% endschema %}

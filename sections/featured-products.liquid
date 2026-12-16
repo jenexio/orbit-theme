@@ -1,0 +1,61 @@
+{%- comment -%}
+  Products of one category (or the whole shop), as a grid or as a row that scrolls sideways
+  (scroll-snap: a swipe on a phone, the arrows of the platform elsewhere are not needed).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection | default: collections['all']
+  assign products = source.products
+  case s.pick
+    when 'sale'
+      assign products = products | where: 'compare_at_price'
+      assign key = 'featured.sale_title'
+    when 'more'
+      assign products = products | reverse
+      assign key = 'featured.more_title'
+    else
+      assign key = 'featured.title'
+  endcase
+  assign products = products | slice: 0, s.limit
+  assign title = s.title
+  if title == blank
+    assign title = key | t
+  endif
+  assign link_label = 'featured.view_all' | t
+-%}
+<section class="section featured" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    {% render 'section-heading', eyebrow: s.eyebrow, title: title, link: source.url, link_label: link_label %}
+    {%- if products.size > 0 -%}
+      <ul class="product-grid{% if s.layout == 'row' %} product-grid--row{% endif %}" style="--cols: {{ s.columns }};" role="list">
+        {%- for product in products -%}
+          <li>{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="muted">{{ 'featured.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured.name",
+  "class": "section-featured",
+  "jx_category": "products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured.collection" },
+    { "type": "select", "id": "pick", "label": "t:sections.featured.pick", "default": "new",
+      "options": [{ "value": "new", "label": "t:sections.featured.pick_new" }, { "value": "sale", "label": "t:sections.featured.pick_sale" }, { "value": "more", "label": "t:sections.featured.pick_more" }] },
+    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns", "label": "t:sections.featured.columns", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "select", "id": "layout", "label": "t:general.layout", "default": "grid",
+      "options": [{ "value": "grid", "label": "t:sections.featured.grid" }, { "value": "row", "label": "t:sections.featured.row" }] },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.featured.name" }]
+}
+{% endschema %}

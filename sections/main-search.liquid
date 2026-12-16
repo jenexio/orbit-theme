@@ -1,0 +1,34 @@
+{%- comment -%} The search page: the field, then the products found and the pages that mention the words. {%- endcomment -%}
+<section class="section search page-width">
+  <header class="page-head">
+    <h1 class="h1">{{ 'search.title' | t }}</h1>
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="search-q">{{ 'header.search' | t }}</label>
+      <input class="input" id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'header.search_placeholder' | t }}">
+      <button class="button" type="submit">{{ 'header.search' | t }}</button>
+    </form>
+  </header>
+  {%- if search.performed -%}
+    {%- paginate search.results by 16 -%}
+      <p class="muted">{{ 'search.count' | t: count: search.products_count, terms: search.terms }}</p>
+      {%- if search.results.size > 0 -%}
+        <ul class="product-grid" style="--cols: 4;" role="list">
+          {%- for product in search.results -%}<li>{% render 'product-card', product: product, heading_tag: 'h2' %}</li>{%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty-state"><p>{{ 'search.none' | t }}</p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collection.all' | t }}</a></div>
+      {%- endif -%}
+    {%- endpaginate -%}
+    {%- if search.pages.size > 0 -%}
+      <div class="search__pages">
+        <h2 class="h3">{{ 'search.pages' | t }}</h2>
+        <ul role="list">{%- for p in search.pages -%}<li><a href="{{ p.url }}">{{ p.title }}</a><p class="muted">{{ p.excerpt }}</p></li>{%- endfor -%}</ul>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "t:sections.main_search.name", "class": "section-main-search", "settings": [] }
+{% endschema %}

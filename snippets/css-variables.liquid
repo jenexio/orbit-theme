@@ -1,0 +1,35 @@
+{%- comment -%}
+  The theme settings as CSS custom properties. Every colour, font and size of base.css and
+  theme.css reads them, so « Paramètres du thème » changes the whole store at once.
+{%- endcomment -%}
+{%- liquid
+  assign head_font = settings.heading_font
+  assign body_font = settings.body_font
+  if request.dir == 'rtl'
+    assign head_font = settings.arabic_heading_font
+    assign body_font = settings.arabic_body_font
+  endif
+-%}
+{% style %}
+  :root {
+    --c-bg: {{ settings.color_background }};
+    --c-surface: {{ settings.color_surface }};
+    --c-text: {{ settings.color_text }};
+    --c-muted: {{ settings.color_muted }};
+    --c-border: {{ settings.color_border }};
+    --c-accent: {{ settings.color_accent }};
+    --c-on-accent: {{ settings.color_on_accent }};
+    --c-sale: {{ settings.color_sale }};
+    --c-dark: {{ settings.color_dark }};
+    --c-on-dark: {{ settings.color_on_dark }};
+    --f-head: "{{ head_font.family | default: 'Georgia' }}", {{ head_font.fallback_families | default: 'serif' }};
+    --f-body: "{{ body_font.family | default: 'Arial' }}", {{ body_font.fallback_families | default: 'sans-serif' }};
+    --fw-head: {{ settings.heading_weight }};
+    --track-head: {{ settings.heading_tracking | divided_by: 1000.0 }}em;
+    --head-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --radius: {{ settings.radius }}px;
+    --radius-btn: {{ settings.button_radius }}px;
+    --page: {{ settings.page_width }}px;
+    --card-ratio: {{ settings.card_ratio }};
+  }
+{% endstyle %}

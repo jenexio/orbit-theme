@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "hero": {
+      "type": "orbit-hero",
+      "settings": {
+        "speed": 6,
+        "autoplay": true
+      }
+    },
+    "ring": {
+      "type": "orbit-ring",
+      "settings": {
+        "pick": "new",
+        "scheme": "base"
+      }
+    },
+    "new": {
+      "type": "featured-products",
+      "settings": {
+        "pick": "more",
+        "limit": 8,
+        "columns": 4,
+        "scheme": "surface"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "scheme": "base"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "scheme": "surface"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ring",
+    "new",
+    "reviews",
+    "news"
+  ]
+}

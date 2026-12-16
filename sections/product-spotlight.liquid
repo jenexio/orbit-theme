@@ -1,0 +1,44 @@
+{%- comment -%}
+  One product in the spotlight, with its own buy form: the picture, words, price and the
+  platform's add-to-cart. Without a product picked, the shop's newest one.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign product = s.product | default: collections['all'].products.first
+-%}
+{%- if product -%}
+<section class="section spotlight" data-scheme="{{ s.scheme }}">
+  <div class="page-width spotlight__grid">
+    <a class="spotlight__media" href="{{ product.url }}" tabindex="-1">
+      {%- if product.featured_image != blank -%}<img src="{{ product.featured_image | image_url }}" alt="{{ product.title | escape }}" loading="lazy">{%- endif -%}
+    </a>
+    <div class="spotlight__body">
+      <p class="eyebrow">{% if s.eyebrow != blank %}{{ s.eyebrow }}{% else %}{{ 'spotlight.eyebrow' | t }}{% endif %}</p>
+      <h2 class="h-display"><a href="{{ product.url }}">{{ product.title }}</a></h2>
+      <p class="spotlight__text">{{ product.description | strip_html | truncatewords: 30 }}</p>
+      {% render 'price', product: product %}
+      <div class="spotlight__actions">
+        {%- if product.available and product.requires_selection == false -%}
+          {%- form 'product_card', product -%}<button class="button" type="submit">{{ 'product.buy_now' | t }}</button>{%- endform -%}
+        {%- endif -%}
+        <a class="button button--outline" href="{{ product.url }}">{{ 'product.details' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.spotlight.name",
+  "class": "section-spotlight",
+  "jx_category": "products",
+  "settings": [
+    { "type": "product", "id": "product", "label": "t:general.product" },
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "surface",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.spotlight.name" }]
+}
+{% endschema %}

@@ -1,0 +1,122 @@
+{%- comment -%}
+  The home page's slider. Its slides are the store's own (Marketing → Sliders) mixed with the
+  seller's slides of this section (« store_items »: the seller hides, adds and orders them in
+  « Personnaliser »). A store without slides shows its newest products instead, so a new store
+  never opens on an empty banner. The platform's data-jx-slideshow turns the slides (arrows,
+  autoplay, swipe); without it the first slide stays.
+  Layouts: « full » (the picture fills the band, the words on it), « split » (words beside the
+  picture) and « framed » (a large title over a framed picture).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign slides = s.items
+  assign fallback = false
+  if slides.size == 0
+    assign fallback = true
+    assign slides = collections['all'].products | where: 'featured_image' | slice: 0, 3
+  endif
+  assign count = slides.size
+-%}
+<section class="slideshow" data-layout="{{ s.layout }}" data-height="{{ s.height }}" data-tone="{{ s.tone }}" aria-roledescription="carousel" aria-label="{{ 'slideshow.label' | t }}">
+  {%- if count == 0 -%}
+    <div class="slideshow__empty page-width">
+      <p class="eyebrow">{{ shop.name }}</p>
+      <h1 class="h-display">{{ 'slideshow.empty_title' | t }}</h1>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'slideshow.shop_all' | t }}</a>
+    </div>
+  {%- else -%}
+  <div class="slideshow__track" data-jx-slideshow{% if s.autoplay and count > 1 %} data-jx-autoplay="{{ s.speed | times: 1000 }}"{% endif %}>
+    {%- for item in slides -%}
+      {%- liquid
+        if fallback
+          assign image = item.featured_image
+          assign title = item.title
+          assign text = item.description | strip_html | truncatewords: 18
+          assign url = item.url
+          assign label = 'slideshow.view_product' | t
+          assign price = item.price
+        else
+          assign image = item.image | default: item.product.featured_image
+          assign title = item.title | default: item.product.title
+          assign text = item.text
+          assign url = item.url | default: item.product.url
+          assign label = item.button_label | default: s.button_label
+          if label == blank
+            assign label = 'slideshow.discover' | t
+          endif
+          assign price = item.product.price
+        endif
+      -%}
+      <article class="slide" data-jx-slide{% if forloop.first %} data-active{% endif %} aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}"{{ item.attributes }}>
+        <div class="slide__media">
+          {%- if image != blank -%}
+            <img src="{{ image | image_url }}" alt="{{ title | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+          {%- else -%}
+            <div class="slide__placeholder"></div>
+          {%- endif -%}
+        </div>
+        <div class="slide__content">
+          <div class="slide__inner page-width">
+            <p class="slide__count"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span> / {{ count | prepend: '0' | slice: -2, 2 }}</p>
+            {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+            {%- if title != blank -%}
+              {%- if forloop.first -%}<h1 class="slide__title h-display">{{ title }}</h1>{%- else -%}<h2 class="slide__title h-display">{{ title }}</h2>{%- endif -%}
+            {%- endif -%}
+            {%- if text != blank -%}<p class="slide__text">{{ text }}</p>{%- endif -%}
+            <div class="slide__actions">
+              {%- if url != blank -%}<a class="button" href="{{ url }}">{{ label }}</a>{%- endif -%}
+              {%- if fallback and price -%}<span class="slide__price">{{ price | money }}</span>{%- endif -%}
+            </div>
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+    {%- if count > 1 -%}
+      <div class="slideshow__controls page-width">
+        <button class="icon-button slideshow__arrow" type="button" data-jx-slide-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left' %}</button>
+        <button class="icon-button slideshow__arrow" type="button" data-jx-slide-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right' %}</button>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.slideshow.name",
+  "class": "section-slideshow",
+  "jx_category": "hero",
+  "blocks": [{ "type": "slide-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "slides", "item_block": "slide-item", "label": "t:sections.slideshow.slides" },
+    {
+      "type": "select", "id": "layout", "label": "t:sections.slideshow.layout", "default": "full",
+      "options": [
+        { "value": "full", "label": "t:sections.slideshow.layout_full" },
+        { "value": "split", "label": "t:sections.slideshow.layout_split" },
+        { "value": "framed", "label": "t:sections.slideshow.layout_framed" }
+      ]
+    },
+    {
+      "type": "select", "id": "height", "label": "t:sections.slideshow.height", "default": "large",
+      "options": [
+        { "value": "medium", "label": "t:general.medium" },
+        { "value": "large", "label": "t:general.large" },
+        { "value": "screen", "label": "t:sections.slideshow.screen" }
+      ]
+    },
+    {
+      "type": "select", "id": "tone", "label": "t:sections.slideshow.tone", "default": "dark",
+      "options": [
+        { "value": "dark", "label": "t:sections.slideshow.tone_dark" },
+        { "value": "light", "label": "t:sections.slideshow.tone_light" }
+      ]
+    },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.slideshow.eyebrow" },
+    { "type": "text", "id": "button_label", "label": "t:sections.slideshow.button_label" },
+    { "type": "checkbox", "id": "autoplay", "label": "t:sections.slideshow.autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "t:sections.slideshow.speed", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 }
+  ],
+  "presets": [{ "name": "t:sections.slideshow.name" }]
+}
+{% endschema %}

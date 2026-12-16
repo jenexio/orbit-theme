@@ -1,0 +1,30 @@
+{%- comment -%} Words that run across the page (CSS only; still for visitors who ask for less motion). {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="marquee" data-scheme="{{ s.scheme }}" data-size="{{ s.size }}" aria-label="{{ 'general.announcements' | t }}">
+  <div class="marquee__track">
+    {%- for n in (1..2) -%}
+      <p class="marquee__run"{% if n == 2 %} aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}<span{{ block.jx_attributes }}>{{ block.settings.text }}</span><span class="marquee__dot" aria-hidden="true"></span>{%- else -%}
+          <span>{{ 'marquee.one' | t }}</span><span class="marquee__dot" aria-hidden="true"></span><span>{{ 'marquee.two' | t }}</span><span class="marquee__dot" aria-hidden="true"></span><span>{{ 'marquee.three' | t }}</span><span class="marquee__dot" aria-hidden="true"></span>
+        {%- endfor -%}
+      </p>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "class": "section-marquee",
+  "jx_category": "content",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "select", "id": "size", "label": "t:general.size", "default": "medium",
+      "options": [{ "value": "small", "label": "t:general.small" }, { "value": "medium", "label": "t:general.medium" }, { "value": "large", "label": "t:general.large" }] },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "dark",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }, { "value": "accent", "label": "t:general.scheme_accent" }] }
+  ],
+  "blocks": [{ "type": "word", "name": "t:general.text", "settings": [{ "type": "text", "id": "text", "label": "t:general.text" }] }],
+  "presets": [{ "name": "t:sections.marquee.name" }]
+}
+{% endschema %}

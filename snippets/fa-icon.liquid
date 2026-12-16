@@ -1,0 +1,22 @@
+{%- comment -%} A store highlight's icon (a Font Awesome class from the dashboard) as one of the theme's line icons. {%- endcomment -%}
+{%- liquid
+  assign n = 'check'
+  if fa contains 'truck' or fa contains 'shipping'
+    assign n = 'truck'
+  elsif fa contains 'shield' or fa contains 'lock'
+    assign n = 'shield'
+  elsif fa contains 'rotate' or fa contains 'undo' or fa contains 'return'
+    assign n = 'return'
+  elsif fa contains 'headset' or fa contains 'comment' or fa contains 'phone' or fa contains 'whatsapp'
+    assign n = 'chat'
+  elsif fa contains 'gift'
+    assign n = 'gift'
+  elsif fa contains 'leaf' or fa contains 'seedling'
+    assign n = 'leaf'
+  elsif fa contains 'star'
+    assign n = 'star'
+  elsif fa contains 'clock'
+    assign n = 'clock'
+  endif
+-%}
+{%- render 'icon', name: n, size: size -%}

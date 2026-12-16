@@ -1,0 +1,144 @@
+{%- comment -%}
+  The store's header: logo, the main menu (its second level opens on hover and on click, with
+  <details>, no script), search, language, account and cart. Three layouts: logo at the start,
+  logo in the middle, or logo above the menu. On a phone the menu is a drawer (the platform's
+  data-jx-drawer hooks). Sticky when « Rester en haut » is on: it gets data-jx-scrolled once the
+  page moves, and the theme draws its shadow then.
+{%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo = section.settings.logo | default: shop.logo
+  assign layout = section.settings.layout
+-%}
+<header class="site-header" data-layout="{{ layout }}"{% if section.settings.sticky %} data-sticky data-jx-scrolled-at="8"{% endif %} style="--logo-h: {{ section.settings.logo_height }}px;">
+  <div class="site-header__inner page-width">
+    <button class="icon-button site-header__menu-btn" type="button" data-jx-drawer-open="menu-drawer" aria-controls="menu-drawer" aria-label="{{ 'header.menu' | t }}">
+      {% render 'icon', name: 'menu', size: 22 %}
+    </button>
+
+    <a class="site-header__logo" href="{{ routes.root_url }}">
+      {%- if logo != blank -%}
+        <img src="{{ logo | image_url }}" alt="{{ shop.name }}" height="{{ section.settings.logo_height }}">
+      {%- else -%}
+        <span class="site-header__name">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="site-nav" aria-label="{{ 'header.main_menu' | t }}">
+        <ul class="site-nav__list">
+          {%- for link in menu.links -%}
+            <li class="site-nav__item">
+              {%- if link.links.size > 0 -%}
+                <details class="site-nav__dropdown" data-jx-dropdown>
+                  <summary class="site-nav__link{% if link.active %} is-active{% endif %}" data-jx-dropdown-toggle>
+                    {{ link.title }}{% render 'icon', name: 'chevron-down', size: 14 %}
+                  </summary>
+                  <ul class="site-nav__sub">
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a class="site-nav__link{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="site-header__tools">
+      <button class="icon-button" type="button" data-jx-menu-toggle aria-controls="header-search" aria-label="{{ 'header.search' | t }}">
+        {% render 'icon', name: 'search' %}
+      </button>
+      {%- if localization.available_languages.size > 1 and section.settings.show_languages -%}
+        <details class="lang-picker" data-jx-dropdown>
+          <summary class="icon-button lang-picker__btn" data-jx-dropdown-toggle aria-label="{{ 'header.language' | t }}">
+            {{ request.locale.iso_code | upcase }}
+          </summary>
+          <ul class="lang-picker__list">
+            {%- for lang in localization.available_languages -%}
+              <li><a href="{{ lang.url }}" lang="{{ lang.iso_code }}"{% if lang.iso_code == request.locale.iso_code %} aria-current="true"{% endif %}>{{ lang.name }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-button site-header__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'header.account' | t }}">
+          {% render 'icon', name: 'account' %}
+        </a>
+      {%- endif -%}
+      <a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart' | t }} ({{ cart.item_count }})">
+        {% render 'icon', name: settings.cart_icon %}
+        {%- if cart.item_count > 0 -%}<span class="cart-link__count">{{ cart.item_count }}</span>{%- endif -%}
+      </a>
+    </div>
+  </div>
+
+  <div class="header-search" id="header-search" hidden>
+    <form class="header-search__form page-width" action="{{ routes.search_url }}" method="get" role="search">
+      {% render 'icon', name: 'search' %}
+      <label class="visually-hidden" for="header-search-q">{{ 'header.search' | t }}</label>
+      <input id="header-search-q" type="search" name="q" placeholder="{{ 'header.search_placeholder' | t }}" autocomplete="off">
+      <button class="button button--small" type="submit">{{ 'header.search' | t }}</button>
+    </form>
+  </div>
+</header>
+
+<div class="drawer-scrim" data-jx-drawer-scrim="menu-drawer"></div>
+<aside class="drawer" id="menu-drawer" data-jx-drawer aria-label="{{ 'header.menu' | t }}">
+  <div class="drawer__head">
+    <span class="drawer__title">{{ shop.name }}</span>
+    <button class="icon-button" type="button" data-jx-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <nav class="drawer__nav">
+    {%- for link in menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <details class="drawer__group">
+          <summary>{{ link.title }}{% render 'icon', name: 'chevron-down', size: 16 %}</summary>
+          <a href="{{ link.url }}">{{ 'header.view_all' | t }}</a>
+          {%- for child in link.links -%}<a href="{{ child.url }}">{{ child.title }}</a>{%- endfor -%}
+        </details>
+      {%- else -%}
+        <a class="drawer__link" href="{{ link.url }}">{{ link.title }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+  <div class="drawer__foot">
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icon', name: 'account', size: 18 %}{% if customer %}{{ 'header.account' | t }}{% else %}{{ 'header.sign_in' | t }}{% endif %}</a>
+    {%- endif -%}
+    {%- if localization.available_languages.size > 1 -%}
+      <div class="drawer__langs">
+        {%- for lang in localization.available_languages -%}
+          <a href="{{ lang.url }}" lang="{{ lang.iso_code }}"{% if lang.iso_code == request.locale.iso_code %} aria-current="true"{% endif %}>{{ lang.name }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "tag": "div",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "t:sections.header.logo" },
+    { "type": "range", "id": "logo_height", "label": "t:sections.header.logo_height", "min": 20, "max": 90, "step": 2, "unit": "px", "default": 34 },
+    { "type": "link_list", "id": "menu", "label": "t:sections.header.menu", "default": "main-menu" },
+    {
+      "type": "select", "id": "layout", "label": "t:sections.header.layout", "default": "start",
+      "options": [
+        { "value": "start", "label": "t:sections.header.layout_start" },
+        { "value": "center", "label": "t:sections.header.layout_center" },
+        { "value": "stacked", "label": "t:sections.header.layout_stacked" }
+      ]
+    },
+    { "type": "checkbox", "id": "sticky", "label": "t:sections.header.sticky", "default": true },
+    { "type": "checkbox", "id": "show_languages", "label": "t:sections.header.show_languages", "default": true }
+  ]
+}
+{% endschema %}

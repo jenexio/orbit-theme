@@ -1,0 +1,24 @@
+{%- comment -%} The about page: the store's cover picture and its words (Store settings → About), or the page's own text. {%- endcomment -%}
+{%- liquid
+  assign text = shop.about
+  if text == blank
+    assign text = page.content
+  endif
+  assign cover = section.settings.image | default: shop.cover
+-%}
+<section class="section about page-width">
+  <header class="page-head page-head--narrow">
+    <p class="eyebrow">{% if shop.since_year %}{{ 'about.since' | t: year: shop.since_year }}{% else %}{{ shop.name }}{% endif %}</p>
+    <h1 class="h1">{{ page.title | default: page_title }}</h1>
+  </header>
+  {%- if cover != blank -%}<div class="about__cover"><img src="{{ cover | image_url }}" alt="{{ shop.name }}"></div>{%- endif -%}
+  <div class="rte reading">{% if text != blank %}{{ text }}{% else %}<p>{{ 'about.default' | t: shop: shop.name }}</p>{% endif %}</div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_about.name",
+  "class": "section-main-about",
+  "settings": [{ "type": "image_picker", "id": "image", "label": "t:general.image" }]
+}
+{% endschema %}

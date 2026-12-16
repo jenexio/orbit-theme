@@ -1,0 +1,33 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "style": "ticker"
+      },
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "m1"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "layout": "center",
+        "logo_height": 32,
+        "sticky": true
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "general": {
+    "text": "النص",
+    "link": "الرابط",
+    "title": "العنوان",
+    "eyebrow": "سطر صغير فوق العنوان",
+    "image": "الصورة",
+    "product": "المنتج",
+    "name": "الاسم",
+    "icon": "الأيقونة",
+    "button_label": "نص الزر",
+    "layout": "التخطيط",
+    "style": "النمط",
+    "size": "الحجم",
+    "small": "صغير",
+    "medium": "متوسط",
+    "large": "كبير",
+    "align": "المحاذاة",
+    "align_start": "البداية",
+    "align_center": "الوسط",
+    "scheme": "الألوان",
+    "scheme_base": "الصفحة",
+    "scheme_surface": "شريط فاتح",
+    "scheme_dark": "شريط داكن",
+    "scheme_accent": "شريط مميز"
+  },
+  "items": {
+    "slide": "شريحة",
+    "category": "بطاقة",
+    "highlight": "ميزة",
+    "testimonial": "رأي",
+    "rating": "التقييم",
+    "icon_truck": "التوصيل",
+    "icon_shield": "الأمان",
+    "icon_return": "الإرجاع",
+    "icon_support": "الدعم",
+    "icon_gift": "هدية",
+    "icon_leaf": "طبيعي",
+    "icon_star": "الجودة",
+    "icon_check": "علامة"
+  },
+  "sections": {
+    "header": {
+      "name": "الترويسة",
+      "logo": "الشعار",
+      "logo_height": "ارتفاع الشعار",
+      "menu": "القائمة",
+      "layout": "التخطيط",
+      "layout_start": "الشعار في البداية",
+      "layout_center": "الشعار في الوسط",
+      "layout_stacked": "الشعار فوق القائمة",
+      "sticky": "يبقى في الأعلى أثناء التمرير",
+      "show_languages": "اختيار اللغة"
+    },
+    "announcement": {
+      "name": "شريط الإعلانات",
+      "message": "رسالة",
+      "style": "عدة رسائل",
+      "rotate": "واحدة تلو الأخرى",
+      "ticker": "شريط متحرك"
+    },
+    "slideshow": {
+      "name": "عرض الشرائح",
+      "slides": "الشرائح",
+      "layout": "التخطيط",
+      "layout_full": "صورة كاملة",
+      "layout_split": "النص بجانب الصورة",
+      "layout_framed": "صورة مؤطرة",
+      "height": "الارتفاع",
+      "screen": "ملء الشاشة",
+      "tone": "النص فوق الصورة",
+      "tone_dark": "نص فاتح وصورة معتمة",
+      "tone_light": "نص داكن",
+      "eyebrow": "سطر صغير فوق العناوين",
+      "button_label": "نص الزر",
+      "autoplay": "تمرير تلقائي",
+      "speed": "مدة كل شريحة"
+    },
+    "featured": {
+      "name": "المنتجات",
+      "collection": "الفئة (فارغ: كل المتجر)",
+      "limit": "عدد المنتجات",
+      "columns": "في كل صف",
+      "pick": "أي منتجات",
+      "pick_new": "الأحدث أولا",
+      "pick_sale": "المخفضة فقط",
+      "pick_more": "الأقدم أولا",
+      "grid": "شبكة",
+      "row": "صف واحد قابل للتمرير"
+    },
+    "collection_list": {
+      "name": "الفئات",
+      "items": "البطاقات",
+      "limit": "على الأكثر",
+      "overlay": "الاسم فوق الصورة",
+      "below": "الاسم تحت الصورة",
+      "chips": "أزرار"
+    },
+    "media_text": {
+      "name": "صورة مع نص",
+      "side": "جهة الصورة",
+      "side_start": "البداية",
+      "side_end": "النهاية"
+    },
+    "highlights": {
+      "name": "المزايا",
+      "items": "المزايا"
+    },
+    "testimonials": {
+      "name": "آراء العملاء",
+      "items": "الآراء"
+    },
+    "newsletter": {
+      "name": "النشرة البريدية"
+    },
+    "faq": {
+      "name": "الأسئلة الشائعة",
+      "question": "سؤال",
+      "answer": "الجواب"
+    },
+    "rich_text": {
+      "name": "نص بارز"
+    },
+    "marquee": {
+      "name": "نص متحرك"
+    },
+    "banner": {
+      "name": "لافتة بصورة",
+      "collection": "منتج من (فارغ: كل المتجر)"
+    },
+    "spotlight": {
+      "name": "منتج مميز"
+    },
+    "footer": {
+      "name": "التذييل",
+      "text": "كلمات عن المتجر",
+      "menu": "القائمة الأولى",
+      "menu_2": "القائمة الثانية (فارغ: السياسات)"
+    },
+    "main_product": {
+      "name": "المنتج",
+      "gallery": "الصور المصغرة",
+      "gallery_below": "تحت الصورة",
+      "gallery_side": "بجانب الصورة",
+      "buy_now": "زر «اشترِ الآن»",
+      "whatsapp": "زر «اطلب عبر واتساب»"
+    },
+    "related": {
+      "name": "منتجات مشابهة"
+    },
+    "main_collection": {
+      "name": "الفئة",
+      "per_page": "منتجات في كل صفحة",
+      "chips": "أزرار الفئات"
+    },
+    "main_search": {
+      "name": "البحث"
+    },
+    "main_page": {
+      "name": "الصفحة"
+    },
+    "main_about": {
+      "name": "من نحن"
+    },
+    "main_404": {
+      "name": "صفحة غير موجودة"
+    },
+    "main_cart": {
+      "name": "السلة"
+    },
+    "main_contact": {
+      "name": "اتصل بنا",
+      "hours": "أوقات العمل",
+      "address": "العنوان"
+    },
+    "motion": {
+      "label": "حركة الشرائح",
+      "rise": "صورة تصعد داخل قوس",
+      "curtain": "ستارة من الجانب",
+      "zoom": "تكبير بطيء"
+    },
+    "shape": {
+      "label": "شكل الصورة",
+      "arch": "قوس",
+      "round": "دائرة",
+      "blob": "حصاة",
+      "square": "مستقيمة"
+    },
+    "wave": {
+      "label": "موجة أسفل القسم"
+    },
+    "badge": {
+      "label": "نص الشارة الدوارة"
+    },
+    "story": {
+      "name": "قصة مع صورة حصاة"
+    },
+    "rail": {
+      "name": "منتجات في أقواس"
+    },
+    "reviews": {
+      "name": "آراء عائمة"
+    },
+    "kasbah_gate": {
+      "name": "شرائح أبواب القصبة"
+    },
+    "kasbah_mosaic": {
+      "name": "فسيفساء المنتجات",
+      "big_first": "المنتج الأول في بطاقة كبيرة"
+    },
+    "edge": {
+      "scallop": "حافة مزخرفة أسفل القسم",
+      "slant": "حافة مائلة أسفل القسم",
+      "lines": "خطوط متدرجة أسفل القسم",
+      "zigzag": "حافة متعرجة أسفل القسم"
+    },
+    "volt_charge": {
+      "name": "شرائح فولت"
+    },
+    "volt_grid": {
+      "name": "لوحات منتجات مرقمة"
+    },
+    "petal_bloom": {
+      "name": "شرائح بيتال"
+    },
+    "petal_shelf": {
+      "name": "منتجات على دوائر هادئة"
+    },
+    "bento_accordion": {
+      "name": "بطاقات بينتو المتمددة"
+    },
+    "bento_board": {
+      "name": "لوحة بينتو"
+    },
+    "deck_pile": {
+      "name": "شرائح كومة البطاقات"
+    },
+    "deck_fan": {
+      "name": "مروحة بطاقات المنتجات"
+    },
+    "split_hero": {
+      "name": "شرائح الشاشة المقسومة"
+    },
+    "split_lookbook": {
+      "name": "دفتر المنتجات"
+    },
+    "orbit_hero": {
+      "name": "شرائح الدائرة"
+    },
+    "orbit_ring": {
+      "name": "منتجات في مدار"
+    },
+    "shutter_hero": {
+      "name": "شرائح الستارة"
+    },
+    "shutter_index": {
+      "name": "قائمة المنتجات"
+    },
+    "ruban_hero": {
+      "name": "شرائح الشريط"
+    },
+    "ruban_stack": {
+      "name": "منتجات تتراكم عند التمرير"
+    },
+    "dune_hero": {
+      "name": "شرائح ديون",
+      "fill": "أكمل حتى هذا العدد من الشرائح بأحدث المنتجات"
+    }
+  },
+  "settings": {
+    "colors": "الألوان",
+    "background": "الصفحة",
+    "surface": "الأشرطة الفاتحة والإطارات",
+    "text": "النص",
+    "muted": "النص الثانوي",
+    "border": "الخطوط",
+    "accent": "الأزرار واللون المميز",
+    "on_accent": "نص الأزرار",
+    "sale": "سعر التخفيض",
+    "dark": "الأشرطة الداكنة",
+    "on_dark": "النص فوق الأشرطة الداكنة",
+    "typography": "الخطوط",
+    "heading_font": "العناوين",
+    "body_font": "النص",
+    "arabic_heading_font": "العناوين بالعربية",
+    "arabic_body_font": "النص بالعربية",
+    "heading_weight": "سُمك العناوين",
+    "heading_scale": "حجم العناوين",
+    "heading_tracking": "تباعد حروف العناوين",
+    "heading_case": "حروف العناوين",
+    "case_none": "كما هي",
+    "case_upper": "أحرف كبيرة",
+    "shapes": "الأشكال",
+    "radius": "زوايا الصور والإطارات",
+    "button_radius": "زوايا الأزرار",
+    "button_style": "الأزرار",
+    "button_solid": "ممتلئة",
+    "button_outline": "محددة",
+    "page_width": "عرض الصفحة",
+    "cards": "بطاقات المنتجات",
+    "card_style": "البطاقة",
+    "card_plain": "صورة فقط",
+    "card_frame": "بإطار",
+    "card_panel": "على خلفية",
+    "card_ratio": "شكل الصور",
+    "ratio_square": "مربع",
+    "ratio_portrait": "عمودي",
+    "ratio_tall": "طويل",
+    "ratio_wide": "عريض",
+    "card_hover": "الصورة الثانية عند التمرير",
+    "quick_buy": "الشراء من البطاقة",
+    "cart_icon": "أيقونة السلة",
+    "icon_bag": "حقيبة",
+    "icon_cart": "عربة"
+  }
+}

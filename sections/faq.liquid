@@ -1,0 +1,55 @@
+{%- comment -%} Questions and answers, each one opens by itself (<details>, no script). {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign title = s.title
+  if title == blank
+    assign title = 'faq.title' | t
+  endif
+-%}
+<section class="section faq" data-scheme="{{ s.scheme }}">
+  <div class="page-width faq__grid">
+    <div class="faq__intro">
+      {% render 'section-heading', eyebrow: s.eyebrow, title: title %}
+      <p class="muted">{{ 'faq.more' | t }} <a href="{{ routes.contact_url }}">{{ 'faq.contact' | t }}</a></p>
+    </div>
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        <details class="faq__item"{% if forloop.first %} open{% endif %}{{ block.jx_attributes }}>
+          <summary>{{ block.settings.question }}<span class="faq__sign">{% render 'icon', name: 'plus', size: 18 %}</span></summary>
+          <div class="rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          {%- assign q = 'faq.q' | append: i -%}{%- assign a = 'faq.a' | append: i -%}
+          <details class="faq__item"{% if forloop.first %} open{% endif %}>
+            <summary>{{ q | t }}<span class="faq__sign">{% render 'icon', name: 'plus', size: 18 %}</span></summary>
+            <div class="rte"><p>{{ a | t }}</p></div>
+          </details>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "class": "section-faq",
+  "jx_category": "content",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "blocks": [
+    { "type": "question", "name": "t:sections.faq.question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "t:sections.faq.question" },
+        { "type": "richtext", "id": "answer", "label": "t:sections.faq.answer" }
+      ] }
+  ],
+  "presets": [{ "name": "t:sections.faq.name" }]
+}
+{% endschema %}

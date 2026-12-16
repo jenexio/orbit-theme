@@ -1,0 +1,54 @@
+{%- comment -%}
+  Customers' words (Marketing → Témoignages) with the seller's own (« store_items »), as a row
+  that scrolls sideways. Hidden while the store has none.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign items = s.items
+  assign title = s.title
+  if title == blank
+    assign title = 'testimonials.title' | t
+  endif
+-%}
+{%- if items.size > 0 or request.design_mode -%}
+<section class="section testimonials" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    {% render 'section-heading', eyebrow: s.eyebrow, title: title %}
+    {%- if items.size > 0 -%}
+    <ul class="quotes" role="list">
+      {%- for item in items -%}
+        <li class="quote"{{ item.attributes }}>
+          <div class="stars" aria-label="{{ 'testimonials.rating' | t: rating: item.rating }}">
+            {%- for i in (1..5) -%}<span{% if i > item.rating %} class="is-off"{% endif %}>{% render 'icon', name: 'star', size: 14 %}</span>{%- endfor -%}
+          </div>
+          <blockquote class="quote__text">{{ item.text }}</blockquote>
+          <p class="quote__author">
+            {%- if item.avatar != blank -%}<img src="{{ item.avatar | image_url }}" alt="" width="36" height="36" loading="lazy">{%- else -%}<span class="quote__initial">{{ item.name | slice: 0 | upcase }}</span>{%- endif -%}
+            <span>{{ item.name }}</span>
+          </p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- else -%}
+      <p class="muted">{{ 'testimonials.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "class": "section-testimonials",
+  "jx_category": "content",
+  "blocks": [{ "type": "testimonial-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "testimonials", "item_block": "testimonial-item", "label": "t:sections.testimonials.items" },
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.testimonials.name" }]
+}
+{% endschema %}

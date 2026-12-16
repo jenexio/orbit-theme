@@ -1,0 +1,316 @@
+{
+  "general": {
+    "text": "Texte",
+    "link": "Lien",
+    "title": "Titre",
+    "eyebrow": "Petite ligne au-dessus du titre",
+    "image": "Image",
+    "product": "Produit",
+    "name": "Nom",
+    "icon": "Icône",
+    "button_label": "Texte du bouton",
+    "layout": "Disposition",
+    "style": "Style",
+    "size": "Taille",
+    "small": "Petit",
+    "medium": "Moyen",
+    "large": "Grand",
+    "align": "Alignement",
+    "align_start": "Début",
+    "align_center": "Centre",
+    "scheme": "Couleurs",
+    "scheme_base": "Page",
+    "scheme_surface": "Bande claire",
+    "scheme_dark": "Bande foncée",
+    "scheme_accent": "Bande d’accent"
+  },
+  "items": {
+    "slide": "Slide",
+    "category": "Tuile",
+    "highlight": "Engagement",
+    "testimonial": "Avis",
+    "rating": "Note",
+    "icon_truck": "Livraison",
+    "icon_shield": "Sécurité",
+    "icon_return": "Retours",
+    "icon_support": "Assistance",
+    "icon_gift": "Cadeau",
+    "icon_leaf": "Naturel",
+    "icon_star": "Qualité",
+    "icon_check": "Coche"
+  },
+  "sections": {
+    "header": {
+      "name": "En-tête",
+      "logo": "Logo",
+      "logo_height": "Hauteur du logo",
+      "menu": "Menu",
+      "layout": "Disposition",
+      "layout_start": "Logo au début",
+      "layout_center": "Logo au centre",
+      "layout_stacked": "Logo au-dessus du menu",
+      "sticky": "Rester en haut pendant le défilement",
+      "show_languages": "Choix de la langue"
+    },
+    "announcement": {
+      "name": "Barre d’annonce",
+      "message": "Message",
+      "style": "Plusieurs messages",
+      "rotate": "L’un après l’autre",
+      "ticker": "Défilement continu"
+    },
+    "slideshow": {
+      "name": "Diaporama",
+      "slides": "Slides",
+      "layout": "Disposition",
+      "layout_full": "Image pleine",
+      "layout_split": "Texte à côté de l’image",
+      "layout_framed": "Image encadrée",
+      "height": "Hauteur",
+      "screen": "Plein écran",
+      "tone": "Texte sur l’image",
+      "tone_dark": "Texte clair, image assombrie",
+      "tone_light": "Texte foncé",
+      "eyebrow": "Petite ligne au-dessus des titres",
+      "button_label": "Texte du bouton",
+      "autoplay": "Défilement automatique",
+      "speed": "Durée par slide"
+    },
+    "featured": {
+      "name": "Produits",
+      "collection": "Catégorie (vide : toute la boutique)",
+      "limit": "Nombre de produits",
+      "columns": "Par ligne",
+      "pick": "Quels produits",
+      "pick_new": "Les plus récents",
+      "pick_sale": "En promotion seulement",
+      "pick_more": "Les plus anciens",
+      "grid": "Grille",
+      "row": "Une ligne qui défile"
+    },
+    "collection_list": {
+      "name": "Catégories",
+      "items": "Tuiles",
+      "limit": "Au plus",
+      "overlay": "Nom sur l’image",
+      "below": "Nom sous l’image",
+      "chips": "Boutons"
+    },
+    "media_text": {
+      "name": "Image avec texte",
+      "side": "Côté de l’image",
+      "side_start": "Début",
+      "side_end": "Fin"
+    },
+    "highlights": {
+      "name": "Engagements",
+      "items": "Engagements"
+    },
+    "testimonials": {
+      "name": "Témoignages",
+      "items": "Avis"
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "faq": {
+      "name": "Questions fréquentes",
+      "question": "Question",
+      "answer": "Réponse"
+    },
+    "rich_text": {
+      "name": "Texte d’accroche"
+    },
+    "marquee": {
+      "name": "Texte défilant"
+    },
+    "banner": {
+      "name": "Bannière image",
+      "collection": "Produit de (vide : toute la boutique)"
+    },
+    "spotlight": {
+      "name": "Produit vedette"
+    },
+    "footer": {
+      "name": "Pied de page",
+      "text": "Quelques mots sur la boutique",
+      "menu": "Premier menu",
+      "menu_2": "Second menu (vide : les politiques)"
+    },
+    "main_product": {
+      "name": "Produit",
+      "gallery": "Miniatures",
+      "gallery_below": "Sous l’image",
+      "gallery_side": "À côté de l’image",
+      "buy_now": "Bouton « Acheter maintenant »",
+      "whatsapp": "Bouton « Commander sur WhatsApp »"
+    },
+    "related": {
+      "name": "Produits similaires"
+    },
+    "main_collection": {
+      "name": "Catégorie",
+      "per_page": "Produits par page",
+      "chips": "Boutons des catégories"
+    },
+    "main_search": {
+      "name": "Recherche"
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_about": {
+      "name": "À propos"
+    },
+    "main_404": {
+      "name": "Page introuvable"
+    },
+    "main_cart": {
+      "name": "Panier"
+    },
+    "main_contact": {
+      "name": "Contact",
+      "hours": "Horaires",
+      "address": "Adresse"
+    },
+    "motion": {
+      "label": "Animation des slides",
+      "rise": "Image qui monte dans une arche",
+      "curtain": "Rideau sur le côté",
+      "zoom": "Zoom lent"
+    },
+    "shape": {
+      "label": "Forme de l’image",
+      "arch": "Arche",
+      "round": "Cercle",
+      "blob": "Galet",
+      "square": "Droite"
+    },
+    "wave": {
+      "label": "Vague sous la section"
+    },
+    "badge": {
+      "label": "Texte du badge qui tourne"
+    },
+    "story": {
+      "name": "Histoire avec image galet"
+    },
+    "rail": {
+      "name": "Produits en arches"
+    },
+    "reviews": {
+      "name": "Avis flottants"
+    },
+    "kasbah_gate": {
+      "name": "Slider portes Kasbah"
+    },
+    "kasbah_mosaic": {
+      "name": "Mosaïque de produits",
+      "big_first": "Premier produit en grande tuile"
+    },
+    "edge": {
+      "scallop": "Bord festonné sous la section",
+      "slant": "Bord en biais sous la section",
+      "lines": "Lignes dégradées sous la section",
+      "zigzag": "Bord en zigzag sous la section"
+    },
+    "volt_charge": {
+      "name": "Slider lame Volt"
+    },
+    "volt_grid": {
+      "name": "Panneaux de produits numérotés"
+    },
+    "petal_bloom": {
+      "name": "Slider Petal"
+    },
+    "petal_shelf": {
+      "name": "Produits sur cercles pastel"
+    },
+    "bento_accordion": {
+      "name": "Tuiles qui s’ouvrent Bento"
+    },
+    "bento_board": {
+      "name": "Tableau bento"
+    },
+    "deck_pile": {
+      "name": "Slider pile de cartes Deck"
+    },
+    "deck_fan": {
+      "name": "Main de cartes produits"
+    },
+    "split_hero": {
+      "name": "Slider écran partagé"
+    },
+    "split_lookbook": {
+      "name": "Lookbook"
+    },
+    "orbit_hero": {
+      "name": "Slider cercle Orbit"
+    },
+    "orbit_ring": {
+      "name": "Produits en orbite"
+    },
+    "shutter_hero": {
+      "name": "Slider store Shutter"
+    },
+    "shutter_index": {
+      "name": "Liste index de produits"
+    },
+    "ruban_hero": {
+      "name": "Slider ruban"
+    },
+    "ruban_stack": {
+      "name": "Produits empilés au défilement"
+    },
+    "dune_hero": {
+      "name": "Slider Dune",
+      "fill": "Compléter jusqu’à ce nombre de slides avec les derniers produits"
+    }
+  },
+  "settings": {
+    "colors": "Couleurs",
+    "background": "Page",
+    "surface": "Bandes claires et encadrés",
+    "text": "Texte",
+    "muted": "Texte secondaire",
+    "border": "Traits",
+    "accent": "Boutons et accent",
+    "on_accent": "Texte des boutons",
+    "sale": "Prix soldé",
+    "dark": "Bandes foncées",
+    "on_dark": "Texte sur les bandes foncées",
+    "typography": "Typographie",
+    "heading_font": "Titres",
+    "body_font": "Texte",
+    "arabic_heading_font": "Titres en arabe",
+    "arabic_body_font": "Texte en arabe",
+    "heading_weight": "Graisse des titres",
+    "heading_scale": "Taille des titres",
+    "heading_tracking": "Espacement des lettres des titres",
+    "heading_case": "Lettres des titres",
+    "case_none": "Comme écrit",
+    "case_upper": "Majuscules",
+    "shapes": "Formes",
+    "radius": "Coins des images et encadrés",
+    "button_radius": "Coins des boutons",
+    "button_style": "Boutons",
+    "button_solid": "Pleins",
+    "button_outline": "Contour",
+    "page_width": "Largeur de page",
+    "cards": "Cartes produit",
+    "card_style": "Carte",
+    "card_plain": "Image seule",
+    "card_frame": "Avec contour",
+    "card_panel": "Sur un fond",
+    "card_ratio": "Format des images",
+    "ratio_square": "Carré",
+    "ratio_portrait": "Portrait",
+    "ratio_tall": "Haut",
+    "ratio_wide": "Large",
+    "card_hover": "Deuxième image au survol",
+    "quick_buy": "Achat depuis la carte",
+    "cart_icon": "Icône du panier",
+    "icon_bag": "Sac",
+    "icon_cart": "Chariot"
+  }
+}

@@ -1,0 +1,86 @@
+{%- comment -%}
+  The store's categories (Catalogue → Catégories) as picture tiles, mixed with tiles of the
+  seller's own (« store_items »). A category without a picture shows its first product's.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign items = s.items
+  assign title = s.title
+  if title == blank
+    assign title = 'collections.title' | t
+  endif
+  assign link_label = 'collections.view_all' | t
+-%}
+{%- liquid
+  assign tiles = 0
+  for entry in items
+    if entry.size == 2 and entry[1].title
+      assign c = entry[1]
+    else
+      assign c = entry
+    endif
+    unless c.handle == 'all'
+      assign tiles = tiles | plus: 1
+    endunless
+  endfor
+-%}
+{%- if tiles > 0 or request.design_mode -%}
+<section class="section collection-list" data-style="{{ s.style }}" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    {% render 'section-heading', eyebrow: s.eyebrow, title: title, link: routes.collections_url, link_label: link_label %}
+    <ul class="tiles" style="--cols: {{ s.columns }};" role="list">
+      {%- assign shown = 0 -%}
+      {%- for entry in items -%}
+        {%- liquid
+          if entry.size == 2 and entry[1].title
+            assign c = entry[1]
+          else
+            assign c = entry
+          endif
+          if c.handle == 'all'
+            continue
+          endif
+          if shown >= s.limit
+            break
+          endif
+          assign shown = shown | plus: 1
+          assign image = c.image | default: c.products.first.featured_image
+        -%}
+        <li class="tile"{{ c.attributes }}>
+          <a href="{{ c.url }}">
+            <span class="tile__media">
+              {%- if image != blank -%}<img src="{{ image | image_url }}" alt="" loading="lazy">{%- else -%}<span class="tile__placeholder"></span>{%- endif -%}
+            </span>
+            <span class="tile__body">
+              <span class="tile__title">{{ c.title }}</span>
+              {%- if c.products_count -%}<span class="tile__count">{{ 'collections.count' | t: count: c.products_count }}</span>{%- endif -%}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if tiles == 0 -%}<p class="muted">{{ 'collections.empty' | t }}</p>{%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.collection_list.name",
+  "class": "section-collection-list",
+  "jx_category": "products",
+  "blocks": [{ "type": "category-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "collections", "item_block": "category-item", "label": "t:sections.collection_list.items" },
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "range", "id": "limit", "label": "t:sections.collection_list.limit", "min": 2, "max": 12, "step": 1, "default": 6 },
+    { "type": "range", "id": "columns", "label": "t:sections.featured.columns", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "select", "id": "style", "label": "t:general.style", "default": "overlay",
+      "options": [{ "value": "overlay", "label": "t:sections.collection_list.overlay" }, { "value": "below", "label": "t:sections.collection_list.below" }, { "value": "chips", "label": "t:sections.collection_list.chips" }] },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.collection_list.name" }]
+}
+{% endschema %}

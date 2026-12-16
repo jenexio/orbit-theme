@@ -1,0 +1,135 @@
+{%- comment -%}
+  The product page. Behaviour is the platform's, through its data-jx hooks (no theme script):
+  the gallery and its picture viewer, the option price (data-jx-price), the quantity buttons and
+  « buy now ». The form is {% form 'product' %}: the server checks the options, the stock and the
+  price again. The picture column stays in view while the words scroll (desktop).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign variant = product.selected_or_first_available_variant
+  assign first_image = variant.featured_image | default: product.featured_image
+  assign images = product.images
+-%}
+<section class="product page-width" data-gallery="{{ s.gallery }}">
+  {%- form 'product', product, id: 'product-form', class: 'product__grid' -%}
+    <div class="product__media" data-jx-gallery>
+      <div class="product__main" data-jx-lightbox-open="product-viewer">
+        {%- if first_image != blank -%}
+          <img src="{{ first_image | image_url }}" alt="{{ product.title | escape }}" data-jx-gallery-main fetchpriority="high">
+        {%- else -%}
+          <span class="card__placeholder">{% render 'icon', name: 'bag', size: 40 %}</span>
+        {%- endif -%}
+        {%- if product.compare_at_price > product.price and product.available -%}<span class="badge badge--sale product__badge">-{{ product.discount_percent | round }}%</span>{%- endif -%}
+      </div>
+      {%- if images.size > 1 -%}
+        <div class="product__thumbs" role="list">
+          {%- for image in images limit: 10 -%}
+            <button class="product__thumb" type="button" role="listitem" data-jx-gallery-thumb data-jx-src="{{ image | image_url }}"{% if image.src == first_image.src %} aria-current="true"{% endif %} aria-label="{{ 'product.image' | t: n: forloop.index }}">
+              <img src="{{ image | image_url }}" alt="" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="product__info">
+      {%- if product.collection -%}
+        <nav class="breadcrumb" aria-label="{{ 'general.breadcrumb' | t }}">
+          <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span aria-hidden="true">/</span><a href="{{ product.collection.url }}">{{ product.collection.title }}</a>
+        </nav>
+      {%- endif -%}
+      <h1 class="product__title h1">{{ product.title }}</h1>
+
+      <div class="product__price">
+        <span class="price{% if product.compare_at_price > product.price %} price--sale{% endif %}">
+          <span class="price__now" data-jx-price>{{ variant.price | default: product.price | money }}</span>
+          {%- if product.compare_at_price > product.price -%}<s class="price__was">{{ product.compare_at_price | money }}</s>{%- endif -%}
+        </span>
+        {%- if product.available -%}
+          <span class="stock{% if product.stock and product.stock < 6 %} stock--low{% endif %}">
+            <span class="stock__dot"></span>{% if product.stock and product.stock < 6 %}{{ 'product.only_left' | t: count: product.stock }}{% else %}{{ 'product.in_stock' | t }}{% endif %}
+          </span>
+        {%- else -%}
+          <span class="stock stock--out"><span class="stock__dot"></span>{{ 'product.sold_out' | t }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- for option in product.options_with_values -%}
+        <fieldset class="option" data-type="{{ option.type }}">
+          <legend class="option__name">{{ option.name }}</legend>
+          <div class="option__values">
+            {%- for choice in option.choices -%}
+              <label class="option__value{% if choice.swatch.color %} option__value--swatch{% endif %}">
+                <input type="radio" name="{{ option.input_name }}" value="{{ choice.id }}" data-jx-price-text="{{ choice.price | money }}"{% if choice.selected or forloop.first and option.choices.size == 1 %} checked{% endif %}{% unless choice.available %} disabled{% endunless %} required>
+                {%- if choice.swatch.color -%}<span class="option__swatch" style="--swatch: {{ choice.swatch.color }}"></span>{%- endif -%}
+                <span class="option__label">{{ choice.value }}</span>
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+
+      <div class="product__buy">
+        <div class="qty">
+          <button class="qty__btn" type="button" data-jx-qty-minus aria-label="{{ 'product.less' | t }}">{% render 'icon', name: 'minus', size: 16 %}</button>
+          <label class="visually-hidden" for="product-qty">{{ 'product.quantity' | t }}</label>
+          <input class="qty__input" id="product-qty" type="number" name="{{ form.quantity_name }}" value="1" min="1"{% if product.quantity_max %} max="{{ product.quantity_max }}"{% endif %} inputmode="numeric">
+          <button class="qty__btn" type="button" data-jx-qty-plus aria-label="{{ 'product.more' | t }}">{% render 'icon', name: 'plus', size: 16 %}</button>
+        </div>
+        <button class="button button--block" type="submit"{% unless product.available %} disabled{% endunless %}>
+          {%- if product.available -%}{{ 'product.add_to_cart' | t }}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}
+        </button>
+      </div>
+      {%- if product.available and s.buy_now -%}
+        <button class="button button--outline button--block product__now" type="button" data-jx-buy-now>{{ 'product.buy_now' | t }}</button>
+      {%- endif -%}
+      {%- if product.whatsapp_order_url != blank and s.whatsapp -%}
+        <a class="button button--ghost button--block product__now" href="{{ product.whatsapp_order_url }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp', size: 18 %}{{ 'product.whatsapp' | t }}</a>
+      {%- endif -%}
+
+      <ul class="product__promises" role="list">
+        {%- if product.delivery_time != blank -%}<li>{% render 'icon', name: 'truck', size: 18 %}{{ product.delivery_time }}</li>{%- endif -%}
+        {%- for badge in product.trust_badges limit: 3 -%}<li>{% render 'fa-icon', fa: badge.icon, size: 18 %}{{ badge.title }}</li>{%- endfor -%}
+        {%- if product.payment_types.size > 0 -%}<li>{% render 'icon', name: 'shield', size: 18 %}{{ product.payment_types | map: 'name' | join: ' · ' }}</li>{%- endif -%}
+      </ul>
+
+      <div class="product__details">
+        {%- if product.description != blank -%}
+          <details class="accordion" open>
+            <summary>{{ 'product.description' | t }}{% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+            <div class="rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        <details class="accordion">
+          <summary>{{ 'product.shipping' | t }}{% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+          <div class="rte"><p>{{ 'product.shipping_text' | t }}</p></div>
+        </details>
+      </div>
+    </div>
+  {%- endform -%}
+
+  {%- if images.size > 0 -%}
+  <div class="viewer" id="product-viewer" data-jx-lightbox data-jx-lightbox-zoom role="dialog" aria-label="{{ product.title | escape }}"{% if images.size == 1 %} data-jx-single{% endif %}>
+    <button class="icon-button viewer__close" type="button" data-jx-lightbox-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    {%- if images.size > 1 -%}
+      <button class="icon-button viewer__prev" type="button" data-jx-lightbox-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left' %}</button>
+      <button class="icon-button viewer__next" type="button" data-jx-lightbox-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right' %}</button>
+      <p class="viewer__count" data-jx-lightbox-count></p>
+    {%- endif -%}
+    <img src="{{ first_image | image_url }}" alt="" data-jx-lightbox-img>
+  </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "select", "id": "gallery", "label": "t:sections.main_product.gallery", "default": "below",
+      "options": [{ "value": "below", "label": "t:sections.main_product.gallery_below" }, { "value": "side", "label": "t:sections.main_product.gallery_side" }] },
+    { "type": "checkbox", "id": "buy_now", "label": "t:sections.main_product.buy_now", "default": true },
+    { "type": "checkbox", "id": "whatsapp", "label": "t:sections.main_product.whatsapp", "default": true }
+  ]
+}
+{% endschema %}

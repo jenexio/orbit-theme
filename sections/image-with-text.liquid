@@ -1,0 +1,51 @@
+{%- comment -%}
+  A picture beside words: the brand's story, a material, a promise. Without a picture of the
+  seller's, the store's cover picture (Store settings) or its first product's is used.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign image = s.image | default: shop.cover | default: collections['all'].products.first.featured_image
+  assign title = s.title
+  if title == blank
+    assign title = 'story.title' | t
+  endif
+  assign text = s.text
+  if text == blank
+    assign text = 'story.text' | t: shop: shop.name | prepend: '<p>' | append: '</p>'
+  endif
+-%}
+<section class="section media-text" data-side="{{ s.side }}" data-scheme="{{ s.scheme }}">
+  <div class="page-width media-text__grid">
+    <div class="media-text__media">
+      {%- if image != blank -%}<img src="{{ image | image_url }}" alt="{{ title | escape }}" loading="lazy">{%- else -%}<span class="tile__placeholder"></span>{%- endif -%}
+    </div>
+    <div class="media-text__body">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2">{{ title }}</h2>
+      <div class="rte">{{ text }}</div>
+      {%- if s.link != blank -%}<a class="button button--outline" href="{{ s.link }}">{% if s.button_label != blank %}{{ s.button_label }}{% else %}{{ 'general.learn_more' | t }}{% endif %}</a>
+      {%- else -%}<a class="link-arrow" href="{{ routes.about_url }}">{{ 'general.learn_more' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.media_text.name",
+  "class": "section-media-text",
+  "jx_category": "content",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:general.image" },
+    { "type": "text", "id": "eyebrow", "label": "t:general.eyebrow" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "richtext", "id": "text", "label": "t:general.text" },
+    { "type": "url", "id": "link", "label": "t:general.link" },
+    { "type": "text", "id": "button_label", "label": "t:general.button_label" },
+    { "type": "select", "id": "side", "label": "t:sections.media_text.side", "default": "start",
+      "options": [{ "value": "start", "label": "t:sections.media_text.side_start" }, { "value": "end", "label": "t:sections.media_text.side_end" }] },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.media_text.name" }]
+}
+{% endschema %}

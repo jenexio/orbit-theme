@@ -1,0 +1,13 @@
+{%- comment -%} A tile added in « Personnaliser » (data only: drawn like the store's categories). {%- endcomment -%}
+{% schema %}
+{
+  "name": "t:items.category",
+  "jx_item": { "of": "collections", "fields": { "title": "title", "image": "image", "url": "link", "description": "text" } },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:general.image" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "textarea", "id": "text", "label": "t:general.text" },
+    { "type": "url", "id": "link", "label": "t:general.link" }
+  ]
+}
+{% endschema %}
