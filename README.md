@@ -3,8 +3,8 @@
 <p align="center"><em>Deep teal night with a sand-gold line: pictures open from a growing circle inside a turning ring, and products sit on a circle around the shop's words. For jewellery, watches, perfume and premium goods.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/orbit-theme/releases/latest/download/orbit-theme-1.1.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-orbit--theme--1.1.0.zip-d8b46a?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-f1ece2?style=flat-square">
+  <a href="https://github.com/jenexio/orbit-theme/releases/latest/download/orbit-theme-1.2.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-orbit--theme--1.2.0.zip-d8b46a?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-f1ece2?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-f1ece2?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-f1ece2?style=flat-square">
 </p>
@@ -26,7 +26,7 @@ sliders, menus, gallery, zoom and cart run on the platform's built-in behaviour.
 | **Colours** | <img alt="background #0f2a2b" title="background #0f2a2b" src="https://img.shields.io/badge/background-%230f2a2b-0f2a2b?style=flat-square"> <img alt="surface #163637" title="surface #163637" src="https://img.shields.io/badge/surface-%23163637-163637?style=flat-square"> <img alt="text #f1ece2" title="text #f1ece2" src="https://img.shields.io/badge/text-%23f1ece2-f1ece2?style=flat-square"> <img alt="accent #d8b46a" title="accent #d8b46a" src="https://img.shields.io/badge/accent-%23d8b46a-d8b46a?style=flat-square"> |
 | **Fonts** | Cormorant and Manrope · Arabic: Amiri and Tajawal |
 | **Corners** | 4 px |
-| **Product page** | One big picture: one large picture on top and the words centred below |
+| **Product page** | Picture beside the words: the gallery stays in view while the words scroll |
 
 ## Home page
 
@@ -45,7 +45,7 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Every other page
 
-- **Product:** one large picture on top and the words centred below; gallery with zoom, option swatches, price per option, quantity, « Buy now » and « Order on WhatsApp ».
+- **Product:** the gallery stays in view while the words scroll; gallery with zoom, option swatches, price per option, quantity, « Buy now » and « Order on WhatsApp ».
 - **Category, search and cart:** product grid, result count, quantities and totals worked out by the server.
 - **About, contact and « page not found ».**
 - **Forms:** contact and newsletter are checked in the browser before sending and again on the server; each field shows its own message.
@@ -53,7 +53,7 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Install
 
-1. Download [`orbit-theme-1.1.0.zip`](https://github.com/jenexio/orbit-theme/releases/latest/download/orbit-theme-1.1.0.zip).
+1. Download [`orbit-theme-1.2.0.zip`](https://github.com/jenexio/orbit-theme/releases/latest/download/orbit-theme-1.2.0.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -74,6 +74,15 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.2.0**
+
+- The hero picture rises without a round mask, so it is never cut.
+- Its own product page: the picture in the gold ring on the left, the words beside it.
+- Small corners on buttons.
+- Pictures in this README come from a demo store with products of the theme's own trade.
+- Arabic: sale badges read « -20% », words are never pulled apart by letter spacing, and English titles keep their word order.
+- The « In stock » green stays readable on dark and light colours.
 
 **1.1.0**
 

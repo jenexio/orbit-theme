@@ -214,17 +214,15 @@
       "name": "Product mosaic",
       "big_first": "First product in a large tile"
     },
-    "edge": {
-      "scallop": "Scalloped edge under the section",
-      "slant": "Slanted edge under the section",
-      "lines": "Thinning lines under the section",
-      "zigzag": "Zigzag edge under the section"
-    },
     "volt_charge": {
       "name": "Volt blade slider"
     },
     "volt_grid": {
       "name": "Numbered product panels"
+    },
+    "edge": {
+      "slant": "Slanted edge under the section",
+      "lines": "Thinning lines under the section"
     },
     "petal_bloom": {
       "name": "Petal bloom slider"

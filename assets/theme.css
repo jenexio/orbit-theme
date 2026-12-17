@@ -25,9 +25,10 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 @keyframes ob-turn { to { transform: rotate(360deg); } }
 .ob__slide { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; min-height: clamp(30rem, 72vh, 42rem); visibility: hidden; pointer-events: none; }
 .ob__slide[data-active] { visibility: visible; pointer-events: auto; z-index: 1; }
-.ob__pic { justify-self: center; display: grid; place-items: center; width: min(66%, 24rem); aspect-ratio: 1; clip-path: circle(0% at 50% 50%); transition: clip-path 1.3s var(--ease); }
-.ob__slide[data-active] .ob__pic { clip-path: circle(72% at 50% 50%); }
-.ob__pic img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: var(--radius); transform: scale(1.12); transition: transform 1.8s var(--ease-out); }
+/* the picture rises from the centre (fade and scale): no mask ever cuts it */
+.ob__pic { justify-self: center; display: grid; place-items: center; width: min(66%, 24rem); aspect-ratio: 1; opacity: 0; transition: opacity 1s var(--ease); }
+.ob__slide[data-active] .ob__pic { opacity: 1; }
+.ob__pic img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: var(--radius); transform: scale(.86); transition: transform 1.4s var(--ease-out); }
 .ob__slide[data-active] .ob__pic img { transform: none; }
 .ob__text { padding-inline-end: 1rem; }
 .ob__eyebrow { color: var(--gold); letter-spacing: .2em; text-transform: uppercase; font-size: .78rem; margin-bottom: 1.25rem; }
@@ -92,9 +93,11 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
   .ob__title span, .ob__body, .ob__actions { opacity: 1 !important; transform: none !important; }
 }
 
-/* Product page: the picture inside a gold orbit ring, words centred below. */
-.product[data-layout="centered"] .product__main { background: radial-gradient(circle at 50% 50%, var(--c-surface) 0 36%, transparent 36.3%); }
-.product[data-layout="centered"] .product__main::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: min(78%, 32rem); aspect-ratio: 1; translate: -50% -50%; border: 1px dashed color-mix(in srgb, var(--c-accent) 70%, transparent); border-radius: 50%; animation: or-spin 40s linear infinite; pointer-events: none; }
-.product[data-layout="centered"] .product__main img { position: relative; padding: 14%; }
-.product__price { justify-content: center; }
+/* Product page: the picture inside a gold orbit ring on the left, words beside it. */
+.product .product__main { background: radial-gradient(circle at 50% 50%, var(--c-surface) 0 36%, transparent 36.3%); }
+.product .product__main::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: min(78%, 32rem); aspect-ratio: 1; translate: -50% -50%; border: 1px dashed color-mix(in srgb, var(--c-accent) 70%, transparent); border-radius: 50%; animation: or-spin 40s linear infinite; pointer-events: none; }
+.product .product__main img { position: relative; padding: 14%; }
 @keyframes or-spin { to { rotate: 360deg; } }
+
+/* an English title on an Arabic page keeps its word order (dir=auto) and still lines up with the right edge */
+[dir="rtl"] .ob__title { text-align: right; }

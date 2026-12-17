@@ -54,8 +54,8 @@
         </div>
         <div class="ob__text">
           {%- if s.eyebrow != blank -%}<p class="ob__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-          {%- capture heading -%}{%- for w in words -%}<span style="--i: {{ forloop.index0 }}">{{ w }}</span>{% unless forloop.last %} {% endunless %}{%- endfor -%}{%- endcapture -%}
-          {%- if forloop.first -%}<h1 class="ob__title">{{ heading }}</h1>{%- else -%}<h2 class="ob__title">{{ heading }}</h2>{%- endif -%}
+          {%- capture heading -%}{%- for w in words -%}<span style="--i: {{ forloop.index0 }}">{{ w }}</span>{% unless forloop.last %}&#32;{% endunless %}{%- endfor -%}{%- endcapture -%}
+          {%- if forloop.first -%}<h1 class="ob__title" dir="auto">{{ heading }}</h1>{%- else -%}<h2 class="ob__title" dir="auto">{{ heading }}</h2>{%- endif -%}
           {%- if text != blank -%}<p class="ob__body">{{ text }}</p>{%- endif -%}
           <div class="ob__actions">
             {%- if url != blank -%}<a class="button" href="{{ url }}">{{ label }}</a>{%- endif -%}

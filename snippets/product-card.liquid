@@ -18,7 +18,7 @@
     {%- endif -%}
     <span class="card__badges">
       {%- unless product.available -%}<span class="badge badge--muted">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
-      {%- if product.available and product.compare_at_price > product.price -%}<span class="badge badge--sale">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+      {%- if product.available and product.compare_at_price > product.price -%}<span class="badge badge--sale" dir="ltr">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
     </span>
   </a>
   <div class="card__body">

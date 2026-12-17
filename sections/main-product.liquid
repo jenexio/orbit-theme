@@ -19,7 +19,7 @@
         {%- else -%}
           <span class="card__placeholder">{% render 'icon', name: 'bag', size: 40 %}</span>
         {%- endif -%}
-        {%- if product.compare_at_price > product.price and product.available -%}<span class="badge badge--sale product__badge">-{{ product.discount_percent | round }}%</span>{%- endif -%}
+        {%- if product.compare_at_price > product.price and product.available -%}<span class="badge badge--sale product__badge" dir="ltr">-{{ product.discount_percent | round }}%</span>{%- endif -%}
       </div>
       {%- if images.size > 1 -%}
         <div class="product__thumbs" role="list">

@@ -3,7 +3,7 @@
     "main": {
       "type": "main-product",
       "settings": {
-        "layout": "centered",
+        "layout": "classic",
         "gallery": "below"
       }
     },

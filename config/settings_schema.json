@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Orbit",
-    "theme_version": "1.1.0",
+    "theme_version": "1.2.0",
     "theme_author": "Jenexio",
     "theme_documentation_url": "https://developers.jenexio.com/themes",
     "theme_support_url": "https://github.com/jenexio"
@@ -166,7 +166,7 @@
         "max": 30,
         "step": 1,
         "unit": "px",
-        "default": 999
+        "default": 4
       },
       {
         "type": "select",

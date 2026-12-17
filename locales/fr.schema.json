@@ -214,17 +214,15 @@
       "name": "Mosaïque de produits",
       "big_first": "Premier produit en grande tuile"
     },
-    "edge": {
-      "scallop": "Bord festonné sous la section",
-      "slant": "Bord en biais sous la section",
-      "lines": "Lignes dégradées sous la section",
-      "zigzag": "Bord en zigzag sous la section"
-    },
     "volt_charge": {
       "name": "Slider lame Volt"
     },
     "volt_grid": {
       "name": "Panneaux de produits numérotés"
+    },
+    "edge": {
+      "slant": "Bord en biais sous la section",
+      "lines": "Lignes dégradées sous la section"
     },
     "petal_bloom": {
       "name": "Slider Petal"

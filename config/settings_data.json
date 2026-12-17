@@ -19,7 +19,7 @@
     "heading_tracking": 0,
     "heading_case": "none",
     "radius": 4,
-    "button_radius": 999,
+    "button_radius": 4,
     "button_style": "solid",
     "page_width": 1440,
     "card_style": "plain",
