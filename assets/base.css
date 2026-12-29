@@ -274,7 +274,7 @@ textarea.input { min-height: 9rem; resize: vertical; }
 .tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 .tile a:hover img { transform: scale(1.04); }
 .tile__placeholder { display: block; width: 100%; height: 100%; min-height: 12rem; background: var(--c-surface); }
-.tile__body { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.tile__body { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .15rem .5rem; }
 .tile__title { font-family: var(--f-head); font-weight: var(--fw-head); font-size: 1.25rem; letter-spacing: var(--track-head); }
 .tile__count { font-size: .8125rem; color: var(--c-muted); white-space: nowrap; }
 .collection-list[data-style="overlay"] .tile__body { position: absolute; inset-inline: 0; bottom: 0; padding: 1.25rem; color: #fff; background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent); border-radius: 0 0 var(--radius) var(--radius); }

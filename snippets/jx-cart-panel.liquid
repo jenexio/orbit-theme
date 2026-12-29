@@ -1,0 +1,401 @@
+{%- comment -%}
+  The cart's panel: it opens at the side of any page over it (the shared block « Panier » jx-cart, and the
+  header's own cart with « Au clic : panneau »), with the cart's lines, − / +, « Remove », the total and
+  « Checkout ». A shared snippet (SectionLibrary::SHARED_SNIPPETS): it draws in every theme, with no
+  file and no word of the theme.
+
+  The platform's script does the rest (assets_v1/js/jx-theme-platform.js, « Cart anywhere »):
+    data-jx-drawer (+ popover)      opens and closes it, above everything on the page
+    data-jx-cart-panel              its {% form 'cart' %} is sent in place, never a new page
+    data-jx-cart-part="<key>"       drawn again with the new cart after a change
+    data-jx-cart-on-add             opens after « Add to cart » (the product form is sent in place)
+  Without a script the button that opens it is a link to the cart page.
+
+  Four designs (« panel_look »): classic (a full-height sheet), card (a rounded card off the edges, the
+  amount in the button), banner (its title on the button's colour), editorial (big photos, thin lines). A
+  design only gives the values the seller did not set (--cp-r0, --cp-btn-r0, --cp-img0).
+
+  Given: s (the settings, « panel_* »), key (letters, digits, « - »), extra (HTML shown above the total:
+  the blocks put in the panel).
+{%- endcomment -%}
+{%- liquid
+  case request.locale.iso_code
+    when 'ar'
+      assign w_title = 'سلتك'
+      assign w_close = 'إغلاق'
+      assign w_remove = 'حذف'
+      assign w_less = 'أقل'
+      assign w_more = 'أكثر'
+      assign w_quantity = 'الكمية'
+      assign w_total = 'المجموع'
+      assign w_checkout = 'إتمام الطلب'
+      assign w_cart = 'عرض السلة'
+      assign w_continue = 'متابعة التسوق'
+      assign w_empty = 'سلتك فارغة.'
+      assign w_shop = 'اكتشف المنتجات'
+      assign w_more_products = 'قد يعجبك أيضًا'
+      assign w_free_left = 'أضف [amount] لتحصل على توصيل مجاني'
+      assign w_free_done = 'حصلت على التوصيل المجاني!'
+      assign w_code = 'كود الخصم'
+      assign w_apply = 'تطبيق'
+    when 'en'
+      assign w_title = 'Your cart'
+      assign w_close = 'Close'
+      assign w_remove = 'Remove'
+      assign w_less = 'Less'
+      assign w_more = 'More'
+      assign w_quantity = 'Quantity'
+      assign w_total = 'Total'
+      assign w_checkout = 'Checkout'
+      assign w_cart = 'View cart'
+      assign w_continue = 'Continue shopping'
+      assign w_empty = 'Your cart is empty.'
+      assign w_shop = 'See the products'
+      assign w_more_products = 'You may also like'
+      assign w_free_left = '[amount] more for free delivery'
+      assign w_free_done = 'You have free delivery!'
+      assign w_code = 'Discount code'
+      assign w_apply = 'Apply'
+    else
+      assign w_title = 'Votre panier'
+      assign w_close = 'Fermer'
+      assign w_remove = 'Retirer'
+      assign w_less = 'Moins'
+      assign w_more = 'Plus'
+      assign w_quantity = 'Quantité'
+      assign w_total = 'Total'
+      assign w_checkout = 'Commander'
+      assign w_cart = 'Voir le panier'
+      assign w_continue = 'Continuer mes achats'
+      assign w_empty = 'Votre panier est vide.'
+      assign w_shop = 'Voir les produits'
+      assign w_more_products = 'Vous aimerez aussi'
+      assign w_free_left = 'Plus que [amount] pour la livraison gratuite'
+      assign w_free_done = 'La livraison est gratuite !'
+      assign w_code = 'Code promo'
+      assign w_apply = 'Appliquer'
+  endcase
+
+  comment
+    « Personnaliser » with an empty cart: two of the store's products, so the seller sees what he sets.
+  endcomment
+  assign lines = cart.items
+  assign sample = false
+  if request.design_mode and lines.size == 0 and cart.sample_items.size > 0
+    assign lines = cart.sample_items
+    assign sample = true
+  endif
+  assign total = cart.total_price
+  if sample
+    assign total = 0
+    for line in lines
+      assign total = total | plus: line.line_price
+    endfor
+  endif
+
+  assign side = s.panel_side | default: 'end'
+  assign title = s.panel_title | default: w_title
+  assign look = s.panel_look | default: 'classic'
+  assign style = '--cp-w:' | append: s.panel_width | append: 'px;'
+  if s.panel_width == blank
+    assign style = '--cp-w:420px;'
+  endif
+  if s.panel_bg != blank
+    assign style = style | append: '--cp-bg:' | append: s.panel_bg | append: ';'
+  endif
+  if s.panel_color != blank
+    assign style = style | append: '--cp-color:' | append: s.panel_color | append: ';'
+  endif
+  if s.panel_button_bg != blank
+    assign style = style | append: '--cp-btn:' | append: s.panel_button_bg | append: ';'
+  endif
+  if s.panel_button_color != blank
+    assign style = style | append: '--cp-btn-color:' | append: s.panel_button_color | append: ';'
+  endif
+  if s.panel_accent != blank
+    assign style = style | append: '--cp-accent:' | append: s.panel_accent | append: ';'
+  endif
+  if s.panel_radius != blank
+    assign style = style | append: '--cp-r:' | append: s.panel_radius | append: 'px;'
+  endif
+  if s.panel_button_radius != blank
+    assign style = style | append: '--cp-btn-r:' | append: s.panel_button_radius | append: 'px;'
+  endif
+  if s.panel_font_size != blank
+    assign style = style | append: '--cp-fs:' | append: s.panel_font_size | append: 'px;'
+  endif
+  if s.panel_scrim != blank
+    assign dark = s.panel_scrim | divided_by: 100.0
+    assign style = style | append: '--cp-dark:' | append: dark | append: ';'
+  endif
+  if s.panel_speed != blank
+    assign style = style | append: '--cp-ms:' | append: s.panel_speed | append: 'ms;'
+  endif
+  if s.panel_image_size != blank
+    assign style = style | append: '--cp-img:' | append: s.panel_image_size | append: 'px;'
+  endif
+
+  comment
+    « Free delivery from »: a message with a bar. ONLY a message: the delivery fees are the store's.
+  endcomment
+  assign goal = 0
+  if s.panel_free_from > 0
+    assign goal = s.panel_free_from | times: cart.currency.minor_factor | round
+  endif
+-%}
+{%- style -%}
+.jx-cp{position:fixed;inset:0;inline-size:auto;block-size:auto;max-inline-size:none;max-block-size:none;margin:0;padding:0;border:0;background:none;color:var(--cp-color,var(--jx-panel-color,#111827));overflow:hidden;display:none;z-index:1000;font-size:var(--cp-fs,15px);font-weight:400;font-style:normal;line-height:1.45;text-align:start;text-transform:none;letter-spacing:normal;word-spacing:normal;white-space:normal;--cp-c1:var(--cp-btn,var(--jx-panel-btn,#111827));--cp-c2:var(--cp-btn-color,var(--jx-panel-on,#fff))}
+.jx-cp[data-jx-open]{display:block}
+.jx-cp:popover-open{display:block}
+.jx-cp::backdrop{background:none}
+.jx-cp *{box-sizing:border-box}
+.jx-cp [hidden]{display:none!important}
+.jx-cp__scrim{position:absolute;inset:0;background:rgba(0,0,0,var(--cp-dark,.5));opacity:0;transition:opacity var(--cp-ms,280ms)}
+.jx-cp[data-jx-open] .jx-cp__scrim{opacity:1}
+.jx-cp__box{position:absolute;inset-block:0;inline-size:min(var(--cp-w,420px),100%);display:flex;flex-direction:column;background:var(--cp-bg,var(--jx-panel-bg,#fff));color:inherit;box-shadow:0 0 40px rgba(0,0,0,.18);transition:transform var(--cp-ms,280ms) var(--cp-ease,cubic-bezier(.22,1,.36,1)),opacity var(--cp-ms,280ms),clip-path var(--cp-ms,280ms) cubic-bezier(.22,1,.36,1);outline:0}
+.jx-cp[data-side="end"] .jx-cp__box{inset-inline-end:0;transform:translateX(100%);border-start-start-radius:var(--cp-r,0);border-end-start-radius:var(--cp-r,0)}
+.jx-cp[data-side="start"] .jx-cp__box{inset-inline-start:0;transform:translateX(-100%);border-start-end-radius:var(--cp-r,0);border-end-end-radius:var(--cp-r,0)}
+.jx-cp[dir="rtl"][data-side="end"] .jx-cp__box{transform:translateX(-100%)}
+.jx-cp[dir="rtl"][data-side="start"] .jx-cp__box{transform:translateX(100%)}
+.jx-cp[data-side="right"] .jx-cp__box{right:0;transform:translateX(100%);border-top-left-radius:var(--cp-r,0);border-bottom-left-radius:var(--cp-r,0)}
+.jx-cp[data-side="left"] .jx-cp__box{left:0;transform:translateX(-100%);border-top-right-radius:var(--cp-r,0);border-bottom-right-radius:var(--cp-r,0)}
+/* card: off the edges, rounded */
+.jx-cp[data-look="card"]{--cp-r0:22px;--cp-btn-r0:999px;--cp-img0:76px;--cp-gap:14px}
+.jx-cp[data-look="card"] .jx-cp__box{inset-block:var(--cp-gap);inline-size:min(var(--cp-w,420px),100% - var(--cp-gap)*2);margin-inline:var(--cp-gap);border-radius:var(--cp-r,var(--cp-r0));overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.jx-cp[data-look="card"] .jx-cp__head{border:0;padding:18px 20px 8px}
+.jx-cp[data-look="card"] .jx-cp__x{background:color-mix(in srgb,currentColor 7%,transparent);margin-inline-end:-4px}
+.jx-cp[data-look="card"] .jx-cp__scroll{padding:8px 14px}
+.jx-cp[data-look="card"] .jx-cp__line{border:0;border-radius:16px;padding:12px;margin-block-end:10px;background:color-mix(in srgb,currentColor 4.5%,transparent)}
+.jx-cp[data-look="card"] .jx-cp__pic{border-radius:12px;background:var(--cp-bg,var(--jx-panel-bg,#fff))}
+.jx-cp[data-look="card"] .jx-cp__qty{border-radius:999px;background:var(--cp-bg,var(--jx-panel-bg,#fff))}
+.jx-cp[data-look="card"] .jx-cp__foot{border:0;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 30px -18px rgba(0,0,0,.25)}
+.jx-cp[data-look="card"] a.jx-cp__btn{min-block-size:54px;padding-inline:22px}
+/* banner: the title on the button's colour */
+.jx-cp[data-look="banner"]{--cp-btn-r0:10px;--cp-img0:64px}
+.jx-cp[data-look="banner"] .jx-cp__head{background:var(--cp-c1);color:var(--cp-c2);border:0;padding:16px 18px}
+.jx-cp[data-look="banner"] .jx-cp__title{display:flex;align-items:center;gap:10px}
+.jx-cp[data-look="banner"] .jx-cp__title small{display:inline-flex;align-items:center;justify-content:center;min-inline-size:26px;block-size:26px;padding-inline:7px;border-radius:13px;background:var(--cp-c2);color:var(--cp-c1);opacity:1;font-weight:700;line-height:1}
+.jx-cp[data-look="banner"] .jx-cp__line{border-block-end-style:dashed;border-block-end-color:color-mix(in srgb,currentColor 24%,transparent)}
+.jx-cp[data-look="banner"] .jx-cp__qty{border-color:transparent;background:color-mix(in srgb,currentColor 7%,transparent)}
+.jx-cp[data-look="banner"] .jx-cp__foot{border:0;background:color-mix(in srgb,currentColor 5%,transparent);padding-block-start:16px}
+.jx-cp[data-look="banner"] a.jx-cp__btn{min-block-size:54px;font-size:1.06em}
+/* editorial: big photos, thin lines, plain controls */
+.jx-cp[data-look="editorial"]{--cp-btn-r0:0px;--cp-img0:104px}
+.jx-cp[data-look="editorial"] .jx-cp__head{padding:22px 24px 16px;border-block-end-color:currentColor}
+.jx-cp[data-look="editorial"] .jx-cp__title{font-size:1.5em;font-weight:500}
+.jx-cp[data-look="editorial"] .jx-cp__scroll{padding-inline:24px}
+.jx-cp[data-look="editorial"] .jx-cp__line{gap:18px;padding-block:20px}
+.jx-cp[data-look="editorial"] .jx-cp__pic{border-radius:0}
+.jx-cp[data-look="editorial"] .jx-cp__name{font-weight:500;font-size:1.05em}
+.jx-cp[data-look="editorial"] .jx-cp__sum{font-weight:500}
+.jx-cp[data-look="editorial"] .jx-cp__row{margin-block-start:16px}
+.jx-cp[data-look="editorial"] .jx-cp__qty{border-width:0 0 1px;border-radius:0}
+.jx-cp[data-look="editorial"] .jx-cp__foot{padding:18px 24px calc(22px + env(safe-area-inset-bottom,0px));border-block-start-color:currentColor;gap:12px}
+.jx-cp[data-look="editorial"] .jx-cp__total{font-size:1.3em;font-weight:500}
+.jx-cp[data-look="editorial"] a.jx-cp__btn{min-block-size:54px;font-weight:600}
+.jx-cp[data-look="editorial"] a.jx-cp__btn--line{border:0;min-block-size:36px;padding:4px;text-decoration:underline;text-underline-offset:5px;font-weight:500}
+.jx-cp[data-side="center"] .jx-cp__box{inset:0;margin:auto;block-size:fit-content;max-block-size:min(86dvh,760px);max-inline-size:calc(100% - 24px);border-radius:var(--cp-r,14px);transform:translateY(24px);opacity:0}
+.jx-cp[data-side="bottom"] .jx-cp__box{inset-block:auto 0;inset-inline:0;margin-inline:auto;max-block-size:86dvh;border-start-start-radius:var(--cp-r,16px);border-start-end-radius:var(--cp-r,16px);transform:translateY(100%)}
+@media(max-width:749px){
+.jx-cp .jx-cp__top .jx-cp__opt{grid-column:1/-1}
+.jx-cp .jx-cp__top .jx-cp__sum{grid-row:1}
+.jx-cp[data-phone="full"] .jx-cp__box{inline-size:100%}
+.jx-cp[data-phone="bottom"] .jx-cp__box{inset:auto 0 0 0;inline-size:100%;max-inline-size:none;max-block-size:86dvh;margin:0;border-radius:var(--cp-r,16px) var(--cp-r,16px) 0 0;transform:translateY(100%)}
+}
+/* how it comes in (« panel_anim »): the closed state of each, the open one is the same for all */
+.jx-cp.jx-cp[data-anim="fade"] .jx-cp__box{transform:none;opacity:0}
+.jx-cp.jx-cp[data-anim="zoom"] .jx-cp__box{transform:scale(.82);opacity:0}
+.jx-cp.jx-cp[data-anim="rise"] .jx-cp__box{transform:translateY(48px);opacity:0}
+.jx-cp.jx-cp[data-anim="unfold"] .jx-cp__box{transform:none;clip-path:inset(0 0 100% 0)}
+.jx-cp.jx-cp[data-anim="unfold"][data-jx-open] .jx-cp__box{clip-path:inset(-80px)}
+.jx-cp[data-anim="bounce"]{--cp-ease:cubic-bezier(.3,1.35,.55,1)}
+.jx-cp[data-anim="bounce"]:not([data-look="card"]):not([data-side="center"]) .jx-cp__box::after{content:"";position:absolute;inset-block:0;inline-size:40px;background:inherit}
+.jx-cp[data-anim="bounce"][data-side="end"] .jx-cp__box::after{inset-inline-start:100%}
+.jx-cp[data-anim="bounce"][data-side="start"] .jx-cp__box::after{inset-inline-end:100%}
+.jx-cp[data-anim="bounce"][data-side="right"] .jx-cp__box::after{left:100%}
+.jx-cp[data-anim="bounce"][data-side="left"] .jx-cp__box::after{right:100%}
+.jx-cp[data-anim="bounce"][data-side="bottom"] .jx-cp__box::after{inset:100% 0 auto;inline-size:auto;block-size:40px}
+@media(max-width:749px){.jx-cp[data-anim="bounce"][data-phone="bottom"] .jx-cp__box::after{inset:100% 0 auto;inline-size:auto;block-size:40px}}
+.jx-cp[data-anim="none"] .jx-cp__box,.jx-cp[data-anim="none"] .jx-cp__scrim{transition:none}
+.jx-cp[data-lines] .jx-cp__line{transform:translateY(18px);opacity:0}
+.jx-cp[data-lines][data-jx-open] .jx-cp__line{transform:none;opacity:1;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s;transition-delay:.12s}
+.jx-cp[data-lines][data-jx-open] .jx-cp__line:nth-child(2){transition-delay:.2s}
+.jx-cp[data-lines][data-jx-open] .jx-cp__line:nth-child(3){transition-delay:.28s}
+.jx-cp[data-lines][data-jx-open] .jx-cp__line:nth-child(n+4){transition-delay:.36s}
+.jx-cp.jx-cp.jx-cp[data-jx-open] .jx-cp__box{transform:none;opacity:1}
+.jx-cp__part{display:flex;flex-direction:column;flex:1;min-block-size:0}
+.jx-cp__part[aria-busy="true"]{opacity:.55;pointer-events:none}
+.jx-cp__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-block-end:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.jx-cp .jx-cp__title{margin:0;font-size:1.3em;font-weight:700;line-height:1.3;color:inherit;text-transform:none;letter-spacing:normal}
+.jx-cp__title small{font-size:.75em;font-weight:500;opacity:.65}
+.jx-cp button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;margin:0;padding:0;box-shadow:none;letter-spacing:normal;text-transform:none;min-inline-size:0;min-block-size:0}
+.jx-cp .jx-cp__x{inline-size:44px;block-size:44px;margin-inline-end:-10px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.jx-cp .jx-cp__x:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.jx-cp svg{display:block}
+.jx-cp__msg{margin:0;padding:10px 18px;background:#fef3c7;color:#7c2d12;font-size:.93em}
+.jx-cp__free{padding:12px 18px 0;font-size:.93em}
+.jx-cp__free p{margin:0 0 7px}
+.jx-cp__bar{block-size:6px;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.jx-cp__bar span{display:block;block-size:100%;border-radius:9px;background:var(--cp-accent,var(--cp-c1))}
+.jx-cp__scroll{flex:1 1 auto;min-block-size:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 18px}
+.jx-cp__form{margin:0;display:block}
+.jx-cp__line{display:grid;grid-template-columns:auto 1fr;gap:14px;padding-block:14px;border-block-end:1px solid color-mix(in srgb,currentColor 10%,transparent);align-items:start}
+.jx-cp__line:last-child{border-block-end:0}
+.jx-cp__line--text{grid-template-columns:1fr}
+.jx-cp__info{min-inline-size:0}
+.jx-cp__top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.jx-cp__top .jx-cp__name,.jx-cp__top .jx-cp__opt{grid-column:1}
+.jx-cp__top .jx-cp__sum{grid-column:2;grid-row:1/span 3}
+.jx-cp__pic{display:block;inline-size:var(--cp-img,var(--cp-img0,72px));block-size:var(--cp-img,var(--cp-img0,72px));border-radius:8px;overflow:hidden;background:color-mix(in srgb,currentColor 5%,transparent)}
+.jx-cp__pic img{inline-size:100%;block-size:100%;object-fit:contain;display:block}
+.jx-cp__pic svg{inline-size:42%;block-size:100%;margin:auto;opacity:.35}
+.jx-cp a{color:inherit;text-decoration:none}
+.jx-cp__name{display:block;font-weight:600;overflow-wrap:anywhere}
+.jx-cp a.jx-cp__name:hover{text-decoration:underline}
+.jx-cp__opt{margin:3px 0 0;font-size:.87em;color:color-mix(in srgb,currentColor 78%,transparent);display:flex;flex-wrap:wrap;gap:2px 0}
+.jx-cp__opt span{display:inline-flex;align-items:center;gap:6px}
+.jx-cp__opt i{inline-size:13px;block-size:13px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 35%,transparent);flex:none}
+/* « · » before each option but the first of a line: the ones that begin a line fall in the hidden margin */
+.jx-cp__opt[data-as="line"]{margin-inline-start:-14px;clip-path:inset(0 0 0 14px)}
+.jx-cp[dir="rtl"] .jx-cp__opt[data-as="line"]{clip-path:inset(0 14px 0 0)}
+.jx-cp__opt[data-as="line"] span{position:relative;padding-inline-start:14px}
+.jx-cp__opt[data-as="line"] span::before{content:"·";position:absolute;inset-inline-start:5px}
+.jx-cp__opt[data-as="rows"]{flex-direction:column}
+.jx-cp__opt[data-as="tags"]{gap:5px;margin-block-start:6px}
+.jx-cp__opt[data-as="tags"] span{padding:3px 9px;border-radius:14px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.jx-cp__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-block-start:9px}
+.jx-cp__qty{display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;overflow:hidden}
+.jx-cp__qty button{inline-size:36px;block-size:36px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+@media(max-width:749px){.jx-cp .jx-cp__qty button{inline-size:42px;block-size:42px}.jx-cp__qty input{block-size:42px}}
+.jx-cp__qty button:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.jx-cp__qty input{inline-size:40px;block-size:36px;min-block-size:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:center;appearance:textfield;-moz-appearance:textfield;box-shadow:none}
+.jx-cp__qty input::-webkit-inner-spin-button,.jx-cp__qty input::-webkit-outer-spin-button{appearance:none;margin:0}
+.jx-cp .jx-cp__rm{font-size:.87em;text-decoration:underline;text-underline-offset:3px;opacity:.75;padding:8px 0}
+.jx-cp .jx-cp__rm:hover{opacity:1}
+.jx-cp__sum{font-weight:600;white-space:nowrap;text-align:end}
+.jx-cp__sum small{display:block;font-weight:400;font-size:.82em;opacity:.65}
+.jx-cp__more{margin-block-start:16px;padding-block-start:14px;border-block-start:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.jx-cp__more>strong{display:block;margin-block-end:10px}
+.jx-cp__more ul{list-style:none;margin:0;padding:0;display:flex;gap:12px;overflow-x:auto;padding-block-end:8px}
+.jx-cp__more li{flex:0 0 116px;margin:0}
+.jx-cp__more img{inline-size:116px;block-size:116px;object-fit:contain;border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent);display:block;margin-block-end:6px}
+.jx-cp__more span{display:block;font-size:.87em;overflow-wrap:anywhere}
+.jx-cp__extra{display:grid;gap:10px;padding-block:12px}
+.jx-cp__extra:empty{display:none}
+.jx-cp__foot{padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));border-block-start:1px solid color-mix(in srgb,currentColor 12%,transparent);display:grid;gap:10px}
+.jx-cp__total{display:flex;justify-content:space-between;gap:12px;font-size:1.12em;font-weight:700}
+.jx-cp__cut{display:flex;justify-content:space-between;gap:12px;font-size:.93em}
+.jx-cp__note{margin:0;font-size:.87em;opacity:.75}
+.jx-cp a.jx-cp__btn,.jx-cp button.jx-cp__btn{display:flex;align-items:center;justify-content:center;gap:8px;min-block-size:48px;padding:10px 18px;border-radius:var(--cp-btn-r,var(--cp-btn-r0,8px));background:var(--cp-c1);color:var(--cp-c2);font-weight:700;text-align:center;text-decoration:none}
+.jx-cp a.jx-cp__btn:hover{filter:brightness(.92)}
+.jx-cp__btn--sum{justify-content:space-between!important}
+.jx-cp a.jx-cp__btn--line{background:none;color:inherit;border:1px solid color-mix(in srgb,currentColor 30%,transparent);font-weight:600}
+.jx-cp a.jx-cp__btn--wa{background:#157347;color:#fff}
+.jx-cp button.jx-cp__go{text-decoration:underline;text-underline-offset:3px;padding:8px;justify-self:center}
+.jx-cp__code{display:flex;gap:8px}
+.jx-cp__code input{flex:1;min-inline-size:0;block-size:42px;padding-inline:12px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:8px;background:none;color:inherit;font:inherit}
+.jx-cp__code button{padding-inline:14px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:8px}
+.jx-cp__none{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px 22px;text-align:center}
+.jx-cp__none p{margin:0;font-size:1.08em}
+.jx-cp :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.jx-cp .jx-cp__box:focus{outline:0}
+.jx-cp__qty button:focus-visible,.jx-cp__qty input:focus-visible{outline-offset:-3px}
+body[data-jx-no-scroll]{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.jx-cp .jx-cp__box,.jx-cp .jx-cp__scrim,.jx-cp .jx-cp__line{transition:none!important}}
+{%- endstyle -%}
+<div class="jx-cp" id="cart-panel-{{ key }}" popover="manual" role="dialog" aria-modal="true" aria-label="{{ title | escape }}" dir="{{ request.dir }}" data-look="{{ look }}" data-side="{{ side }}" data-phone="{{ s.panel_phone | default: 'same' }}" data-anim="{{ s.panel_anim | default: 'slide' }}"{% if s.panel_lines_anim and s.panel_anim != 'none' %} data-lines{% endif %} data-jx-drawer data-jx-cart-panel{% unless s.panel_on_add == false %} data-jx-cart-on-add{% endunless %}{% if request.design_mode and s.panel_show %} data-jx-open{% endif %} style="{{ style }}">
+  <div class="jx-cp__scrim" data-jx-drawer-close></div>
+  <div class="jx-cp__box" tabindex="-1">
+    <div class="jx-cp__part" data-jx-cart-part="panel-{{ key }}">
+      <div class="jx-cp__head">
+        <h2 class="jx-cp__title">{{ title }}{% if cart.item_count > 0 %} <small>{% if look == 'banner' %}{{ cart.item_count }}{% else %}({{ cart.item_count }}){% endif %}</small>{% endif %}</h2>
+        <button type="button" class="jx-cp__x" data-jx-drawer-close aria-label="{{ w_close }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="jx-cp__msg" data-jx-cart-message role="alert" hidden></p>
+      {%- if lines.size > 0 -%}
+        {%- if goal > 0 -%}
+          {%- liquid
+            assign left = goal | minus: total
+            if left > 0
+              assign amount = left | money_checkout
+              assign message = s.panel_free_left | default: w_free_left
+              assign message = message | replace: '[amount]', amount
+              assign done = total | times: 100 | divided_by: goal
+            else
+              assign message = s.panel_free_done | default: w_free_done
+              assign done = 100
+            endif
+          -%}
+          <div class="jx-cp__free"><p>{{ message }}</p><div class="jx-cp__bar" role="progressbar" aria-label="{{ message | strip_html | escape }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ done }}"><span style="width:{{ done }}%"></span></div></div>
+        {%- endif -%}
+        <div class="jx-cp__scroll">
+          {%- form 'cart', class: 'jx-cp__form' -%}
+            {%- for item in lines -%}
+              <div class="jx-cp__line{% if s.panel_images == false %} jx-cp__line--text{% endif %}" data-jx-cart-row data-key="{{ item.key }}">
+                {%- unless s.panel_images == false -%}
+                  <a class="jx-cp__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% if item.image %}<img src="{{ item.image.src }}" alt="" loading="lazy">{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>{% endif %}</a>
+                {%- endunless -%}
+                <div class="jx-cp__info">
+                  <div class="jx-cp__top">
+                    <a class="jx-cp__name" href="{{ item.url }}">{{ item.product_title }}</a>
+                    <div class="jx-cp__sum">{{ item.line_price_text }}{% if item.quantity > 1 and s.panel_unit_price != false %}<small>{{ item.quantity }} × {{ item.price_text }}</small>{% endif %}</div>
+                    {%- if item.options_with_values.size > 0 and s.panel_options != false -%}
+                      <p class="jx-cp__opt" data-as="{{ s.panel_options_look | default: 'line' }}">{% for o in item.options_with_values %}<span>{% if o.swatch and s.panel_swatch != false %}<i style="background:{{ o.swatch }}"></i>{% endif %}{% unless s.panel_options_names == false %}{{ o.name }}: {% endunless %}{{ o.value }}</span>{% endfor %}</p>
+                    {%- endif -%}
+                    {%- if s.panel_sku and item.sku != blank %}<p class="jx-cp__opt"><span dir="ltr">{{ item.sku }}</span></p>{% endif -%}
+                  </div>
+                  <div class="jx-cp__row">
+                    {%- if item.digital -%}
+                      <input type="hidden" name="{{ item.quantity_name }}" value="1">
+                    {%- elsif s.panel_quantity == false -%}
+                      <input type="hidden" name="{{ item.quantity_name }}" value="{{ item.quantity }}"><span>× {{ item.quantity }}</span>
+                    {%- else -%}
+                      <span class="jx-cp__qty"><button type="button" data-jx-qty-minus aria-label="{{ w_less }}: {{ item.product_title | escape }}">−</button><input type="number" inputmode="numeric" name="{{ item.quantity_name }}" value="{{ item.quantity }}" min="1" max="{{ item.quantity_max }}" step="1" aria-label="{{ w_quantity }}: {{ item.product_title | escape }}"><button type="button" data-jx-qty-plus aria-label="{{ w_more }}: {{ item.product_title | escape }}">+</button></span>
+                    {%- endif -%}
+                    <button type="button" class="jx-cp__rm" data-jx-cart-remove aria-label="{{ w_remove }}: {{ item.product_title | escape }}">{{ w_remove }}</button>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endform -%}
+          {%- assign shown = 0 -%}
+          {%- if s.panel_products -%}
+            {%- capture products -%}
+              {%- for product in s.panel_products.products limit: 12 -%}
+                {%- assign inside = false -%}
+                {%- for item in lines %}{% if item.product_id == product.id %}{% assign inside = true %}{% endif %}{% endfor -%}
+                {%- if inside or shown >= s.panel_products_count %}{% continue %}{% endif -%}
+                {%- assign shown = shown | plus: 1 -%}
+                <li><a href="{{ product.url }}">{% if product.featured_image %}<img src="{{ product.featured_image.src }}" alt="" loading="lazy">{% endif %}<span>{{ product.title }}</span><span><strong>{{ product.price | money }}</strong></span></a></li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- if shown > 0 %}<div class="jx-cp__more"><strong>{{ s.panel_products_title | default: w_more_products }}</strong><ul>{{ products }}</ul></div>{% endif -%}
+          {%- endif -%}
+          {%- if extra != blank %}<div class="jx-cp__extra">{{ extra }}</div>{% endif -%}
+        </div>
+        <div class="jx-cp__foot">
+          {%- if s.panel_code and cart.discount_codes_enabled and cart.discount_code == blank -%}
+            <div class="jx-cp__code" data-jx-discount><input type="text" maxlength="30" autocomplete="off" dir="ltr" placeholder="{{ w_code }}" aria-label="{{ w_code }}" data-jx-discount-input><button type="button" data-jx-discount-apply>{{ w_apply }}</button></div>
+          {%- endif -%}
+          {%- if cart.discount_code != blank and cart.total_discount > 0 -%}
+            <div class="jx-cp__cut"><span>{{ w_code }} <strong dir="ltr">{{ cart.discount_code }}</strong></span><span dir="ltr">−{{ cart.total_discount | money_checkout }}</span></div>
+          {%- endif -%}
+          {%- if look != 'card' or s.panel_total_label != blank -%}
+            <div class="jx-cp__total"><span>{{ s.panel_total_label | default: w_total }}</span><span>{{ total | money_checkout }}</span></div>
+          {%- endif -%}
+          {%- if s.panel_note != blank %}<p class="jx-cp__note">{{ s.panel_note }}</p>{% endif -%}
+          <a class="jx-cp__btn{% if look == 'card' and s.panel_total_label == blank %} jx-cp__btn--sum{% endif %}" href="{{ cart.checkout_url }}"><span>{{ s.panel_checkout_label | default: w_checkout }}</span>{% if look == 'card' and s.panel_total_label == blank %}<span>{{ total | money_checkout }}</span>{% endif %}</a>
+          {%- unless s.panel_cart_link == false %}<a class="jx-cp__btn jx-cp__btn--line" href="{{ routes.cart_url }}">{{ s.panel_cart_label | default: w_cart }}</a>{% endunless -%}
+          {%- if s.panel_whatsapp and cart.whatsapp_url != blank %}<a class="jx-cp__btn jx-cp__btn--wa" href="{{ cart.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>{% endif -%}
+          {%- if s.panel_continue %}<button type="button" class="jx-cp__go" data-jx-drawer-close>{{ w_continue }}</button>{% endif -%}
+        </div>
+      {%- else -%}
+        <div class="jx-cp__none">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" opacity=".5"><path d="M6 8h12l1 12.5H5L6 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+          <p>{{ s.panel_empty | default: w_empty }}</p>
+          <a class="jx-cp__btn" href="{{ s.panel_empty_link | default: routes.all_products_collection_url }}">{{ s.panel_empty_label | default: w_shop }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

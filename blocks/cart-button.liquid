@@ -1,0 +1,905 @@
+{%- comment -%}
+  The cart icon of the header, and the panel it opens at the side of the page (snippets/jx-cart-panel.liquid):
+  the lines with their options, the quantity, the total, « Checkout ». No script of the theme: the
+  platform's reads data-jx-*. Without it, or with « On click: the cart page », it is a plain link.
+  Every « panel_* » setting is in « Customize » → Header → Cart. Blocks put in it show above the total.
+{%- endcomment -%}
+{%- liquid
+  assign key = section.id | append: '-' | append: block.id
+  assign panel = false
+  if block.settings.click == 'panel' and request.page_type != 'cart' and request.page_type != 'checkout'
+    assign panel = true
+  endif
+-%}
+<a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart' | t }} ({{ cart.item_count }})"{% if panel %} data-jx-drawer-open="cart-panel-{{ key }}" aria-haspopup="dialog" aria-expanded="false"{% endif %} {{ block.jx_attributes }}>
+  {% render 'icon', name: settings.cart_icon %}
+  {%- if block.settings.show_count and cart.item_count > 0 -%}<span class="cart-link__count">{{ cart.item_count }}</span>{%- endif -%}
+</a>
+{%- if panel -%}
+  {%- capture extra -%}{%- content_for 'blocks' -%}{%- endcapture -%}
+  {%- render 'jx-cart-panel', s: block.settings, key: key, extra: extra -%}
+{%- endif -%}
+
+{% schema %}
+{
+ "name": {
+  "fr": "Panier",
+  "en": "Cart",
+  "ar": "السلة"
+ },
+ "max_blocks": 6,
+ "blocks": [
+  {
+   "type": "@extension",
+   "except": [
+    "jx-cart"
+   ]
+  }
+ ],
+ "settings": [
+  {
+   "type": "checkbox",
+   "id": "show_count",
+   "label": {
+    "fr": "Montrer le nombre de produits",
+    "en": "Show the number of products",
+    "ar": "إظهار عدد المنتجات"
+   },
+   "default": true
+  },
+  {
+   "type": "select",
+   "id": "click",
+   "label": {"fr": "Au clic, ouvrir", "en": "On click, open", "ar": "عند النقر افتح"},
+   "default": "panel",
+   "options": [
+    {
+     "value": "page",
+     "label": {"fr": "La page du panier", "en": "The cart page", "ar": "صفحة السلة"}
+    },
+    {
+     "value": "panel",
+     "label": {"fr": "Un panneau sur le côté", "en": "A panel at the side", "ar": "لوحة على الجانب"}
+    }
+   ],
+   "info": {"fr": "Le panneau montre le panier sans quitter la page.", "en": "The panel shows the cart without leaving the page.", "ar": "تُظهر اللوحة السلة دون مغادرة الصفحة."}
+  },
+  {
+   "type": "header",
+   "content": {
+    "fr": "Le panneau",
+    "en": "The panel",
+    "ar": "اللوحة"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "select",
+   "id": "panel_look",
+   "label": {
+    "fr": "Modèle du panneau",
+    "en": "Panel design",
+    "ar": "تصميم اللوحة"
+   },
+   "default": "classic",
+   "options": [
+    {
+     "value": "classic",
+     "label": {
+      "fr": "Classique : toute la hauteur",
+      "en": "Classic: the full height",
+      "ar": "كلاسيكي: بكامل الارتفاع"
+     }
+    },
+    {
+     "value": "card",
+     "label": {
+      "fr": "Carte : arrondie, détachée du bord",
+      "en": "Card: rounded, off the edge",
+      "ar": "بطاقة: مستديرة ومنفصلة عن الحافة"
+     }
+    },
+    {
+     "value": "banner",
+     "label": {
+      "fr": "Bandeau : titre en couleur",
+      "en": "Banner: a coloured title",
+      "ar": "شريط: عنوان ملوّن"
+     }
+    },
+    {
+     "value": "editorial",
+     "label": {
+      "fr": "Éditorial : grandes photos, lignes fines",
+      "en": "Editorial: big photos, thin lines",
+      "ar": "تحريري: صور كبيرة وخطوط رفيعة"
+     }
+    }
+   ],
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_show",
+   "label": {
+    "fr": "Montrer le panneau ouvert ici",
+    "en": "Show the panel open here",
+    "ar": "إظهار اللوحة مفتوحة هنا"
+   },
+   "default": false,
+   "visible_if": "{{ block.settings.click == 'panel' }}",
+   "info": {
+    "fr": "Seulement dans « Personnaliser », le temps de le régler. Vos clients l’ouvrent d’un clic.",
+    "en": "Only in « Customize », while you set it up. Your customers open it with a click.",
+    "ar": "في «تخصيص» فقط، أثناء ضبطها. زبناؤك يفتحونها بنقرة."
+   }
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_on_add",
+   "label": {
+    "fr": "L’ouvrir après « Ajouter au panier »",
+    "en": "Open it after « Add to cart »",
+    "ar": "فتحها بعد «أضف إلى السلة»"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' }}",
+   "info": {
+    "fr": "Le client reste sur la page du produit. Décoché : il va à la page du panier, comme avant.",
+    "en": "The customer stays on the product page. Unticked: they go to the cart page, as before.",
+    "ar": "يبقى الزبون في صفحة المنتج. عند إلغاء التحديد ينتقل إلى صفحة السلة كما في السابق."
+   }
+  },
+  {
+   "type": "select",
+   "id": "panel_side",
+   "label": {
+    "fr": "S’ouvre depuis",
+    "en": "Opens from",
+    "ar": "تفتح من"
+   },
+   "default": "end",
+   "options": [
+    {
+     "value": "end",
+     "label": {
+      "fr": "Le côté de fin (selon la langue)",
+      "en": "The end side (follows the language)",
+      "ar": "جهة النهاية (حسب اللغة)"
+     }
+    },
+    {
+     "value": "start",
+     "label": {
+      "fr": "Le côté de début (selon la langue)",
+      "en": "The start side (follows the language)",
+      "ar": "جهة البداية (حسب اللغة)"
+     }
+    },
+    {
+     "value": "right",
+     "label": {
+      "fr": "Toujours la droite",
+      "en": "Always the right",
+      "ar": "اليمين دائمًا"
+     }
+    },
+    {
+     "value": "left",
+     "label": {
+      "fr": "Toujours la gauche",
+      "en": "Always the left",
+      "ar": "اليسار دائمًا"
+     }
+    },
+    {
+     "value": "center",
+     "label": {
+      "fr": "Une fenêtre au centre",
+      "en": "A window in the centre",
+      "ar": "نافذة في الوسط"
+     }
+    },
+    {
+     "value": "bottom",
+     "label": {
+      "fr": "Le bas",
+      "en": "The bottom",
+      "ar": "الأسفل"
+     }
+    }
+   ],
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "select",
+   "id": "panel_phone",
+   "label": {
+    "fr": "Sur téléphone",
+    "en": "On a phone",
+    "ar": "على الهاتف"
+   },
+   "default": "same",
+   "options": [
+    {
+     "value": "same",
+     "label": {
+      "fr": "Comme sur ordinateur",
+      "en": "As on a computer",
+      "ar": "كما على الحاسوب"
+     }
+    },
+    {
+     "value": "full",
+     "label": {
+      "fr": "Tout l’écran",
+      "en": "The whole screen",
+      "ar": "الشاشة كاملة"
+     }
+    },
+    {
+     "value": "bottom",
+     "label": {
+      "fr": "Monte depuis le bas",
+      "en": "Comes up from the bottom",
+      "ar": "تصعد من الأسفل"
+     }
+    }
+   ],
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "range",
+   "id": "panel_width",
+   "label": {
+    "fr": "Largeur",
+    "en": "Width",
+    "ar": "العرض"
+   },
+   "min": 300,
+   "max": 640,
+   "step": 10,
+   "unit": "px",
+   "default": 420,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "range",
+   "id": "panel_radius",
+   "label": {
+    "fr": "Coins arrondis",
+    "en": "Rounded corners",
+    "ar": "زوايا مستديرة"
+   },
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "visible_if": "{{ block.settings.click == 'panel' }}",
+   "info": {
+    "fr": "Sans valeur : celle du modèle.",
+    "en": "Without a value: the design’s.",
+    "ar": "بدون قيمة: قيمة التصميم."
+   }
+  },
+  {
+   "type": "range",
+   "id": "panel_font_size",
+   "label": {
+    "fr": "Taille du texte",
+    "en": "Text size",
+    "ar": "حجم النص"
+   },
+   "min": 12,
+   "max": 20,
+   "step": 1,
+   "unit": "px",
+   "default": 15,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "range",
+   "id": "panel_scrim",
+   "label": {
+    "fr": "Assombrir la page derrière",
+    "en": "Darken the page behind",
+    "ar": "تعتيم الصفحة في الخلف"
+   },
+   "min": 0,
+   "max": 90,
+   "step": 5,
+   "unit": "%",
+   "default": 50,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "select",
+   "id": "panel_anim",
+   "label": {
+    "fr": "Animation d’ouverture",
+    "en": "Opening animation",
+    "ar": "حركة الفتح"
+   },
+   "default": "slide",
+   "options": [
+    {
+     "value": "slide",
+     "label": {
+      "fr": "Glisse depuis le bord",
+      "en": "Slides in from the edge",
+      "ar": "تنزلق من الحافة"
+     }
+    },
+    {
+     "value": "bounce",
+     "label": {
+      "fr": "Glisse avec un petit rebond",
+      "en": "Slides in with a small bounce",
+      "ar": "تنزلق مع ارتداد خفيف"
+     }
+    },
+    {
+     "value": "fade",
+     "label": {
+      "fr": "Fondu",
+      "en": "Fades in",
+      "ar": "تظهر تدريجيًا"
+     }
+    },
+    {
+     "value": "zoom",
+     "label": {
+      "fr": "Zoom",
+      "en": "Zooms in",
+      "ar": "تكبير"
+     }
+    },
+    {
+     "value": "rise",
+     "label": {
+      "fr": "Monte doucement",
+      "en": "Rises gently",
+      "ar": "ترتفع بلطف"
+     }
+    },
+    {
+     "value": "unfold",
+     "label": {
+      "fr": "Se déplie du haut",
+      "en": "Unfolds from the top",
+      "ar": "تنفتح من الأعلى"
+     }
+    },
+    {
+     "value": "none",
+     "label": {
+      "fr": "Aucune",
+      "en": "None",
+      "ar": "بدون"
+     }
+    }
+   ],
+   "visible_if": "{{ block.settings.click == 'panel' }}",
+   "info": {
+    "fr": "Un visiteur qui a demandé moins d’animations à son appareil n’en voit aucune.",
+    "en": "A visitor whose device asks for less motion sees none.",
+    "ar": "الزائر الذي طلب من جهازه تقليل الحركة لا يرى أي حركة."
+   }
+  },
+  {
+   "type": "range",
+   "id": "panel_speed",
+   "label": {
+    "fr": "Durée de l’animation",
+    "en": "Animation length",
+    "ar": "مدة الحركة"
+   },
+   "min": 100,
+   "max": 900,
+   "step": 20,
+   "unit": "ms",
+   "default": 280,
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_anim != 'none' }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_lines_anim",
+   "label": {
+    "fr": "Les produits arrivent l’un après l’autre",
+    "en": "The products come in one after the other",
+    "ar": "تظهر المنتجات واحدًا بعد الآخر"
+   },
+   "default": false,
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_anim != 'none' }}"
+  },
+  {
+   "type": "color",
+   "id": "panel_bg",
+   "label": {
+    "fr": "Fond",
+    "en": "Background",
+    "ar": "الخلفية"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "color",
+   "id": "panel_color",
+   "label": {
+    "fr": "Texte",
+    "en": "Text",
+    "ar": "النص"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "color",
+   "id": "panel_button_bg",
+   "label": {
+    "fr": "Bouton « Commander » : fond",
+    "en": "« Checkout » button: background",
+    "ar": "زر «إتمام الطلب»: الخلفية"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "color",
+   "id": "panel_button_color",
+   "label": {
+    "fr": "Bouton « Commander » : texte",
+    "en": "« Checkout » button: text",
+    "ar": "زر «إتمام الطلب»: النص"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "range",
+   "id": "panel_button_radius",
+   "label": {
+    "fr": "Boutons : coins arrondis",
+    "en": "Buttons: rounded corners",
+    "ar": "الأزرار: زوايا مستديرة"
+   },
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "unit": "px",
+   "visible_if": "{{ block.settings.click == 'panel' }}",
+   "info": {
+    "fr": "Sans valeur : celle du modèle.",
+    "en": "Without a value: the design’s.",
+    "ar": "بدون قيمة: قيمة التصميم."
+   }
+  },
+  {
+   "type": "header",
+   "content": {
+    "fr": "Le panneau : produits",
+    "en": "The panel: products",
+    "ar": "اللوحة: المنتجات"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_images",
+   "label": {
+    "fr": "Photo",
+    "en": "Picture",
+    "ar": "الصورة"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "range",
+   "id": "panel_image_size",
+   "label": {
+    "fr": "Taille de la photo",
+    "en": "Picture size",
+    "ar": "حجم الصورة"
+   },
+   "min": 40,
+   "max": 140,
+   "step": 4,
+   "unit": "px",
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_images }}",
+   "info": {
+    "fr": "Sans valeur : celle du modèle.",
+    "en": "Without a value: the design’s.",
+    "ar": "بدون قيمة: قيمة التصميم."
+   }
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_options",
+   "label": {
+    "fr": "Options choisies (taille, couleur…)",
+    "en": "Chosen options (size, colour…)",
+    "ar": "الخيارات المختارة (المقاس، اللون…)"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "select",
+   "id": "panel_options_look",
+   "label": {
+    "fr": "Options : présentation",
+    "en": "Options: how they show",
+    "ar": "الخيارات: طريقة العرض"
+   },
+   "default": "line",
+   "options": [
+    {
+     "value": "line",
+     "label": {
+      "fr": "Sur une ligne",
+      "en": "On one line",
+      "ar": "في سطر واحد"
+     }
+    },
+    {
+     "value": "rows",
+     "label": {
+      "fr": "Une par ligne",
+      "en": "One per line",
+      "ar": "كل خيار في سطر"
+     }
+    },
+    {
+     "value": "tags",
+     "label": {
+      "fr": "Étiquettes",
+      "en": "Tags",
+      "ar": "وسوم"
+     }
+    }
+   ],
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_options }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_options_names",
+   "label": {
+    "fr": "Options : leur nom (« Couleur : »)",
+    "en": "Options: their name (« Colour: »)",
+    "ar": "الخيارات: اسمها («اللون:»)"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_options }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_swatch",
+   "label": {
+    "fr": "Pastille de la couleur",
+    "en": "Colour dot",
+    "ar": "نقطة اللون"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_options }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_sku",
+   "label": {
+    "fr": "Référence (SKU)",
+    "en": "Reference (SKU)",
+    "ar": "المرجع (SKU)"
+   },
+   "default": false,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_quantity",
+   "label": {
+    "fr": "Changer la quantité (− et +)",
+    "en": "Change the quantity (− and +)",
+    "ar": "تغيير الكمية (− و +)"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_unit_price",
+   "label": {
+    "fr": "Prix d’une pièce",
+    "en": "Price of one item",
+    "ar": "سعر القطعة"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "collection",
+   "id": "panel_products",
+   "label": {
+    "fr": "« Vous aimerez aussi » : une catégorie",
+    "en": "« You may also like »: a category",
+    "ar": "«قد يعجبك أيضًا»: فئة"
+   },
+   "info": {
+    "fr": "Des produits de cette catégorie, sous le panier. Vide : rien.",
+    "en": "Products of this category, under the cart. Empty: nothing.",
+    "ar": "منتجات من هذه الفئة أسفل السلة. فارغ: لا شيء."
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "range",
+   "id": "panel_products_count",
+   "label": {
+    "fr": "Combien de produits",
+    "en": "How many products",
+    "ar": "عدد المنتجات"
+   },
+   "min": 1,
+   "max": 8,
+   "step": 1,
+   "unit": "",
+   "default": 3,
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_products != blank }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_products_title",
+   "label": {
+    "fr": "Leur titre",
+    "en": "Their title",
+    "ar": "عنوانها"
+   },
+   "placeholder": {
+    "fr": "Vous aimerez aussi",
+    "en": "You may also like",
+    "ar": "قد يعجبك أيضًا"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_products != blank }}"
+  },
+  {
+   "type": "header",
+   "content": {
+    "fr": "Le panneau : livraison gratuite",
+    "en": "The panel: free delivery",
+    "ar": "اللوحة: التوصيل المجاني"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "number",
+   "id": "panel_free_from",
+   "label": {
+    "fr": "Gratuite à partir de",
+    "en": "Free from",
+    "ar": "مجاني ابتداءً من"
+   },
+   "info": {
+    "fr": "Un montant dans la monnaie de la boutique : un message et une barre disent ce qui reste. C’est seulement un message : les frais sont ceux de Paramètres de la boutique → Livraison. Vide : pas de barre.",
+    "en": "An amount in the store’s currency: a message and a bar say what is left. It is only a message: the fees are those of Store settings → Delivery. Empty: no bar.",
+    "ar": "مبلغ بعملة المتجر: رسالة وشريط يوضحان المتبقي. هي رسالة فقط: الرسوم هي المحددة في إعدادات المتجر ← التوصيل. فارغ: بدون شريط."
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_free_left",
+   "label": {
+    "fr": "Message",
+    "en": "Message",
+    "ar": "الرسالة"
+   },
+   "placeholder": {
+    "fr": "Plus que [amount] pour la livraison gratuite",
+    "en": "[amount] more for free delivery",
+    "ar": "أضف [amount] لتحصل على توصيل مجاني"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_free_from > 0 }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_free_done",
+   "label": {
+    "fr": "Message une fois atteint",
+    "en": "Message once reached",
+    "ar": "الرسالة عند بلوغه"
+   },
+   "placeholder": {
+    "fr": "La livraison est gratuite !",
+    "en": "You have free delivery!",
+    "ar": "حصلت على التوصيل المجاني!"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_free_from > 0 }}"
+  },
+  {
+   "type": "color",
+   "id": "panel_accent",
+   "label": {
+    "fr": "Couleur de la barre",
+    "en": "Bar colour",
+    "ar": "لون الشريط"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_free_from > 0 }}"
+  },
+  {
+   "type": "header",
+   "content": {
+    "fr": "Le panneau : textes et boutons",
+    "en": "The panel: words and buttons",
+    "ar": "اللوحة: النصوص والأزرار"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_title",
+   "label": {
+    "fr": "Titre",
+    "en": "Title",
+    "ar": "العنوان"
+   },
+   "placeholder": {
+    "fr": "Votre panier",
+    "en": "Your cart",
+    "ar": "سلتك"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_total_label",
+   "label": {
+    "fr": "Avant le total",
+    "en": "Before the total",
+    "ar": "قبل المجموع"
+   },
+   "placeholder": {
+    "fr": "Total",
+    "en": "Total",
+    "ar": "المجموع"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_note",
+   "label": {
+    "fr": "Une ligne sous le total",
+    "en": "A line under the total",
+    "ar": "سطر تحت المجموع"
+   },
+   "placeholder": {
+    "fr": "Paiement à la livraison",
+    "en": "Cash on delivery",
+    "ar": "الدفع عند التسليم"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_checkout_label",
+   "label": {
+    "fr": "Bouton principal",
+    "en": "Main button",
+    "ar": "الزر الرئيسي"
+   },
+   "placeholder": {
+    "fr": "Commander",
+    "en": "Checkout",
+    "ar": "إتمام الطلب"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_cart_link",
+   "label": {
+    "fr": "Bouton « Voir le panier »",
+    "en": "« View cart » button",
+    "ar": "زر «عرض السلة»"
+   },
+   "default": true,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_cart_label",
+   "label": {
+    "fr": "Son texte",
+    "en": "Its text",
+    "ar": "نصه"
+   },
+   "placeholder": {
+    "fr": "Voir le panier",
+    "en": "View cart",
+    "ar": "عرض السلة"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' and block.settings.panel_cart_link }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_continue",
+   "label": {
+    "fr": "Lien « Continuer mes achats »",
+    "en": "« Continue shopping » link",
+    "ar": "رابط «متابعة التسوق»"
+   },
+   "default": false,
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_whatsapp",
+   "label": {
+    "fr": "Bouton WhatsApp",
+    "en": "WhatsApp button",
+    "ar": "زر واتساب"
+   },
+   "default": false,
+   "visible_if": "{{ block.settings.click == 'panel' }}",
+   "info": {
+    "fr": "Commander ce panier par WhatsApp, quand la boutique l’a activé.",
+    "en": "Order this cart by WhatsApp, when the store has it on.",
+    "ar": "طلب هذه السلة عبر واتساب، إذا كان مفعّلًا في المتجر."
+   }
+  },
+  {
+   "type": "checkbox",
+   "id": "panel_code",
+   "label": {
+    "fr": "Champ « Code promo »",
+    "en": "« Discount code » field",
+    "ar": "حقل «كود الخصم»"
+   },
+   "default": false,
+   "visible_if": "{{ block.settings.click == 'panel' }}",
+   "info": {
+    "fr": "Visible quand la boutique a un code actif.",
+    "en": "Shown when the store has an active code.",
+    "ar": "يظهر عندما يكون في المتجر كود مفعّل."
+   }
+  },
+  {
+   "type": "text",
+   "id": "panel_empty",
+   "label": {
+    "fr": "Panier vide : texte",
+    "en": "Empty cart: text",
+    "ar": "سلة فارغة: النص"
+   },
+   "placeholder": {
+    "fr": "Votre panier est vide.",
+    "en": "Your cart is empty.",
+    "ar": "سلتك فارغة."
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "text",
+   "id": "panel_empty_label",
+   "label": {
+    "fr": "Panier vide : bouton",
+    "en": "Empty cart: button",
+    "ar": "سلة فارغة: الزر"
+   },
+   "placeholder": {
+    "fr": "Voir les produits",
+    "en": "See the products",
+    "ar": "اكتشف المنتجات"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  },
+  {
+   "type": "url",
+   "id": "panel_empty_link",
+   "label": {
+    "fr": "Panier vide : lien du bouton",
+    "en": "Empty cart: the button’s link",
+    "ar": "سلة فارغة: رابط الزر"
+   },
+   "visible_if": "{{ block.settings.click == 'panel' }}"
+  }
+ ]
+}
+{% endschema %}

@@ -1,6 +1,7 @@
 {%- comment -%}
   The store's header: logo, the main menu (its second level opens on hover and on click, with
-  <details>, no script), search, language, account and cart. Three layouts: logo at the start,
+  <details>, no script), search, language, account and the cart (blocks/cart-button.liquid: it opens a
+  panel at the side). Any block can be added next to them. Three layouts: logo at the start,
   logo in the middle, or logo above the menu. On a phone the menu is a drawer (the platform's
   data-jx-drawer hooks). Sticky when « Rester en haut » is on: it gets data-jx-scrolled once the
   page moves, and the theme draws its shadow then.
@@ -70,10 +71,9 @@
           {% render 'icon', name: 'account' %}
         </a>
       {%- endif -%}
-      <a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart' | t }} ({{ cart.item_count }})">
-        {% render 'icon', name: settings.cart_icon %}
-        {%- if cart.item_count > 0 -%}<span class="cart-link__count">{{ cart.item_count }}</span>{%- endif -%}
-      </a>
+      {%- comment -%} What the seller or a developer adds to the header, then the cart: always the last icon. {%- endcomment -%}
+      {%- content_for 'blocks' -%}
+      {%- content_for 'block', type: 'cart-button', id: 'cart' -%}
     </div>
   </div>
 
@@ -139,6 +139,8 @@
     },
     { "type": "checkbox", "id": "sticky", "label": "t:sections.header.sticky", "default": true },
     { "type": "checkbox", "id": "show_languages", "label": "t:sections.header.show_languages", "default": true }
-  ]
+  ],
+  "max_blocks": 6,
+  "blocks": [{ "type": "@theme" }, { "type": "@extension" }]
 }
 {% endschema %}
