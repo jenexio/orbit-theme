@@ -1,26 +1,30 @@
-{%- comment -%} Under a product: more of its category (the product itself left out). {%- endcomment -%}
+{%- comment -%}
+  Under a product: more of its category, the product itself left out. A category with nothing else
+  to show gives way to the whole shop, and a shop with one product shows no section at all.
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign source = product.collection | default: collections['all']
   assign title = s.title
   if title == blank
     assign title = 'related.title' | t
   endif
-  assign shown = 0
+  assign more = collections[product.collection.handle].products | reject: 'handle', product.handle
+  if more.size == 0
+    assign more = collections['all'].products | reject: 'handle', product.handle
+  endif
 -%}
+{%- if more.size > 0 or request.design_mode -%}
 <section class="section related" data-scheme="{{ s.scheme }}">
   <div class="page-width">
     {% render 'section-heading', title: title %}
     <ul class="product-grid product-grid--row" style="--cols: 4;" role="list">
-      {%- for p in source.products -%}
-        {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
-        {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
-        {%- assign shown = shown | plus: 1 -%}
+      {%- for p in more limit: s.limit -%}
         <li>{% render 'product-card', product: p %}</li>
       {%- endfor -%}
     </ul>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

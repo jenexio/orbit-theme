@@ -1,9 +1,9 @@
 {%- comment -%}
   The shop and each category: the title, the store's categories as chips (the current one
-  marked), the product count and the grid, page by page.
+  marked), the product count, « Sort by » and the price range, and the grid, page by page.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="section collection page-width">
+<section class="section collection page-width" data-main="collection">
   <header class="page-head">
     <nav class="breadcrumb" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span aria-hidden="true">/</span><span>{{ collection.title | default: page_title }}</span></nav>
     <h1 class="h1">{{ collection.title | default: page_title }}</h1>
@@ -22,7 +22,10 @@
   {%- endif -%}
 
   {%- paginate collection.products by s.per_page -%}
-    <p class="collection__count muted">{{ 'collection.count' | t: count: collection.products_count }}</p>
+    <div class="list-bar">
+      <p class="collection__count muted">{{ 'collection.count' | t: count: collection.products_count }}</p>
+      {% if s.show_sort or s.show_price %}{% render 'list-tools', list: collection, action: collection.url, show_sort: s.show_sort, show_price: s.show_price %}{% endif %}
+    </div>
     {%- if collection.products.size > 0 -%}
       <ul class="product-grid" style="--cols: {{ s.columns }};" role="list">
         {%- for product in collection.products -%}<li>{% render 'product-card', product: product, heading_tag: 'h2' %}</li>{%- endfor -%}
@@ -30,7 +33,7 @@
       {% render 'pagination', paginate: paginate %}
     {%- else -%}
       <div class="empty-state">
-        <p>{{ 'collection.empty' | t }}</p>
+        <p>{% if collection.all_products_count > 0 %}{{ 'collection.none_chosen' | t }}{% else %}{{ 'collection.empty' | t }}{% endif %}</p>
         <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collection.all' | t }}</a>
       </div>
     {%- endif -%}
@@ -44,7 +47,9 @@
   "settings": [
     { "type": "range", "id": "per_page", "label": "t:sections.main_collection.per_page", "min": 8, "max": 36, "step": 4, "default": 16 },
     { "type": "range", "id": "columns", "label": "t:sections.featured.columns", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "show_chips", "label": "t:sections.main_collection.chips", "default": true }
+    { "type": "checkbox", "id": "show_chips", "label": "t:sections.main_collection.chips", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "t:sections.main_collection.show_sort", "default": true },
+    { "type": "checkbox", "id": "show_price", "label": "t:sections.main_collection.show_price", "default": true }
   ]
 }
 {% endschema %}

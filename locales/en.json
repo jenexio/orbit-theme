@@ -133,7 +133,17 @@
       "one": "{{ count }} product",
       "other": "{{ count }} products"
     },
-    "empty": "No products in this category yet."
+    "empty": "No products in this category yet.",
+    "none_chosen": "No product matches your choice.",
+    "sort_by": "Sort by",
+    "price": "Price",
+    "price_from": "From",
+    "price_to": "To",
+    "price_above": "From {{ amount }}",
+    "price_below": "Up to {{ amount }}",
+    "price_highest": "The highest price is {{ amount }}",
+    "apply": "Apply",
+    "clear": "Clear"
   },
   "search": {
     "title": "Search",

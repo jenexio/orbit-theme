@@ -1,5 +1,6 @@
-{%- comment -%} The search page: the field, then the products found and the pages that mention the words. {%- endcomment -%}
-<section class="section search page-width">
+{%- comment -%} The search page: the field, then the products found (« Sort by » and the price range above them) and the pages that mention the words. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="section search page-width" data-main="search">
   <header class="page-head">
     <h1 class="h1">{{ 'search.title' | t }}</h1>
     <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
@@ -10,7 +11,10 @@
   </header>
   {%- if search.performed -%}
     {%- paginate search.results by 16 -%}
-      <p class="muted">{{ 'search.count' | t: count: search.products_count, terms: search.terms }}</p>
+      <div class="list-bar">
+        <p class="muted">{{ 'search.count' | t: count: search.products_count, terms: search.terms }}</p>
+        {% if s.show_sort or s.show_price %}{% render 'list-tools', list: search, action: routes.search_url, terms: search.terms, show_sort: s.show_sort, show_price: s.show_price %}{% endif %}
+      </div>
       {%- if search.results.size > 0 -%}
         <ul class="product-grid" style="--cols: 4;" role="list">
           {%- for product in search.results -%}<li>{% render 'product-card', product: product, heading_tag: 'h2' %}</li>{%- endfor -%}
@@ -30,5 +34,8 @@
 </section>
 
 {% schema %}
-{ "name": "t:sections.main_search.name", "class": "section-main-search", "settings": [] }
+{ "name": "t:sections.main_search.name", "class": "section-main-search", "settings": [
+  { "type": "checkbox", "id": "show_sort", "label": "t:sections.main_collection.show_sort", "default": true },
+  { "type": "checkbox", "id": "show_price", "label": "t:sections.main_collection.show_price", "default": true }
+] }
 {% endschema %}

@@ -157,7 +157,9 @@
     "main_collection": {
       "name": "Category",
       "per_page": "Products per page",
-      "chips": "Category buttons"
+      "chips": "Category buttons",
+      "show_sort": "Show “Sort by”",
+      "show_price": "Show the price filter"
     },
     "main_search": {
       "name": "Search"

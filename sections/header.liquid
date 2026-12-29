@@ -4,12 +4,24 @@
   panel at the side). Any block can be added next to them. Three layouts: logo at the start,
   logo in the middle, or logo above the menu. On a phone the menu is a drawer (the platform's
   data-jx-drawer hooks). Sticky when « Rester en haut » is on: it gets data-jx-scrolled once the
-  page moves, and the theme draws its shadow then.
+  page moves, and the theme draws its shadow then. On a dark background the store's logo is drawn in
+  white; a picture that has a background of its own (nothing see-through) sits on a light plate, as
+  it would be a white square. A logo chosen in this section is shown as it is.
 {%- endcomment -%}
 {%- liquid
   assign menu = section.settings.menu
   assign logo = section.settings.logo | default: shop.logo
   assign layout = section.settings.layout
+  assign logo_look = ''
+  if section.settings.logo == blank and shop.logo != blank
+    assign light = settings.color_background | color_brightness
+    if light < 128
+      assign logo_look = ' site-header__logo--white'
+      if shop.logo.transparent == false
+        assign logo_look = ' site-header__logo--plate'
+      endif
+    endif
+  endif
 -%}
 <header class="site-header" data-layout="{{ layout }}"{% if section.settings.sticky %} data-sticky data-jx-scrolled-at="8"{% endif %} style="--logo-h: {{ section.settings.logo_height }}px;">
   <div class="site-header__inner page-width">
@@ -17,7 +29,7 @@
       {% render 'icon', name: 'menu', size: 22 %}
     </button>
 
-    <a class="site-header__logo" href="{{ routes.root_url }}">
+    <a class="site-header__logo{{ logo_look }}" href="{{ routes.root_url }}">
       {%- if logo != blank -%}
         <img src="{{ logo | image_url }}" alt="{{ shop.name }}" height="{{ section.settings.logo_height }}">
       {%- else -%}

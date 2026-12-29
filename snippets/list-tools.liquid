@@ -1,0 +1,69 @@
+{%- comment -%}
+  « Sort by » and the price range above a list of products.
+    list    the collection, or the search (products_count, sort_options, filters)
+    action  the address of the list
+    terms   the words searched (search page)
+    show_sort, show_price
+  A plain GET form: it works with « Apply ». The platform sends a changed choice at once and puts
+  the new list in place without a new page, because the section around it carries data-main.
+{%- endcomment -%}
+{%- liquid
+  for filter in list.filters
+    if filter.type == 'price_range'
+      assign price = filter
+    endif
+  endfor
+  assign low = price.min_value.value
+  assign high = price.max_value.value
+  assign priced = false
+  if low != nil or high != nil
+    assign priced = true
+  endif
+  assign sorted = list.sort_by | default: list.default_sort_by
+-%}
+{%- if list.products_count > 1 or priced or list.sort_by != blank or request.design_mode -%}
+<form class="tools" action="{{ action }}" method="get">
+  {%- if terms != blank -%}<input type="hidden" name="q" value="{{ terms }}">{%- endif -%}
+  {%- if collection.current_search != blank -%}<input type="hidden" name="search" value="{{ collection.current_search }}">{%- endif -%}
+  {%- if current_tags.size > 0 -%}<input type="hidden" name="tag" value="{{ current_tags.first }}">{%- endif -%}
+  {%- if show_price and price -%}
+    <div class="tools__price{% if priced %} is-active{% endif %}" data-jx-dropdown>
+      <button class="tools__button" type="button" data-jx-dropdown-toggle aria-expanded="false">
+        <span>
+          {%- if low != nil and high != nil -%}<bdi>{{ low | money_without_trailing_zeros }}</bdi> – <bdi>{{ high | money_without_trailing_zeros }}</bdi>
+          {%- elsif low != nil -%}{%- assign amount = low | money_without_trailing_zeros -%}{{ 'collection.price_above' | t: amount: amount }}
+          {%- elsif high != nil -%}{%- assign amount = high | money_without_trailing_zeros -%}{{ 'collection.price_below' | t: amount: amount }}
+          {%- else -%}{{ 'collection.price' | t }}{%- endif -%}
+        </span>
+        {% render 'icon', name: 'chevron-down', size: 16 %}
+      </button>
+      <div class="tools__panel">
+        <div class="tools__fields">
+          <label class="field"><span class="field__label">{{ 'collection.price_from' | t }}</span><input class="input" type="text" inputmode="decimal" name="{{ price.min_value.param_name }}" value="{% if low != nil %}{{ low | money_amount | remove: '.00' }}{% endif %}" placeholder="0" autocomplete="off"></label>
+          <label class="field"><span class="field__label">{{ 'collection.price_to' | t }}</span><input class="input" type="text" inputmode="decimal" name="{{ price.max_value.param_name }}" value="{% if high != nil %}{{ high | money_amount | remove: '.00' }}{% endif %}" placeholder="{{ price.range_max | money_amount | remove: '.00' }}" autocomplete="off"></label>
+        </div>
+        {%- assign amount = price.range_max | money_without_trailing_zeros -%}
+        <p class="tools__hint muted">{{ 'collection.price_highest' | t: amount: amount }}</p>
+        <div class="tools__acts">
+          <button class="button button--small" type="submit">{{ 'collection.apply' | t }}</button>
+          {%- if priced -%}<a href="{{ price.url_to_remove }}" data-jx-list-link>{{ 'collection.clear' | t }}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- else -%}
+    {%- if low != nil -%}<input type="hidden" name="{{ price.min_value.param_name }}" value="{{ low | money_amount }}">{%- endif -%}
+    {%- if high != nil -%}<input type="hidden" name="{{ price.max_value.param_name }}" value="{{ high | money_amount }}">{%- endif -%}
+  {%- endif -%}
+  {%- if show_sort -%}
+    <label class="tools__sort">
+      <span class="tools__label">{{ 'collection.sort_by' | t }}</span>
+      <span class="tools__select">
+        <select name="sort_by">
+          {%- for option in list.sort_options -%}<option value="{{ option.value }}"{% if option.value == sorted %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}
+        </select>
+        {% render 'icon', name: 'chevron-down', size: 16 %}
+      </span>
+    </label>
+  {%- elsif list.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ list.sort_by }}">{%- endif -%}
+</form>
+{%- endif -%}

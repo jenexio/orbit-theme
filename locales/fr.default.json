@@ -133,7 +133,17 @@
       "one": "{{ count }} produit",
       "other": "{{ count }} produits"
     },
-    "empty": "Aucun produit dans cette catégorie pour le moment."
+    "empty": "Aucun produit dans cette catégorie pour le moment.",
+    "none_chosen": "Aucun produit ne correspond à votre choix.",
+    "sort_by": "Trier par",
+    "price": "Prix",
+    "price_from": "De",
+    "price_to": "À",
+    "price_above": "Dès {{ amount }}",
+    "price_below": "Jusqu’à {{ amount }}",
+    "price_highest": "Le prix le plus élevé est {{ amount }}",
+    "apply": "Appliquer",
+    "clear": "Effacer"
   },
   "search": {
     "title": "Recherche",

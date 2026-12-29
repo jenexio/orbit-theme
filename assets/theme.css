@@ -13,7 +13,6 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .site-header { background: var(--c-bg); border-bottom: 1px solid var(--c-border); }
 .site-nav__link::after { height: 5px; width: 5px; border-radius: 50%; inset-inline-start: calc(50% - 2.5px); background: var(--gold); }
 .site-nav__sub, .lang-picker__list, .drawer { background: var(--c-surface); color: var(--c-text); }
-.site-header__logo img { filter: brightness(0) invert(1); }
 
 /* ---------- the orbit slider ---------- */
 .ob { position: relative; overflow: hidden; padding-block: clamp(2.5rem, 5vw, 4.5rem); background: radial-gradient(40rem 40rem at 28% 50%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 70%); }

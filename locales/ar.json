@@ -133,7 +133,17 @@
       "one": "منتج واحد",
       "other": "{{ count }} منتجات"
     },
-    "empty": "لا توجد منتجات في هذه الفئة حاليا."
+    "empty": "لا توجد منتجات في هذه الفئة حاليا.",
+    "none_chosen": "لا يوجد منتج يطابق اختيارك.",
+    "sort_by": "ترتيب حسب",
+    "price": "السعر",
+    "price_from": "من",
+    "price_to": "إلى",
+    "price_above": "ابتداءً من {{ amount }}",
+    "price_below": "حتى {{ amount }}",
+    "price_highest": "أعلى سعر هو {{ amount }}",
+    "apply": "تطبيق",
+    "clear": "مسح"
   },
   "search": {
     "title": "البحث",

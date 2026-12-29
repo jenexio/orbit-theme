@@ -157,7 +157,9 @@
     "main_collection": {
       "name": "الفئة",
       "per_page": "منتجات في كل صفحة",
-      "chips": "أزرار الفئات"
+      "chips": "أزرار الفئات",
+      "show_sort": "إظهار « ترتيب حسب »",
+      "show_price": "إظهار تصفية السعر"
     },
     "main_search": {
       "name": "البحث"

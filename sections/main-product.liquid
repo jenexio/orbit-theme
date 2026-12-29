@@ -1,7 +1,7 @@
 {%- comment -%}
   The product page. Behaviour is the platform's, through its data-jx hooks (no theme script):
-  the gallery and its picture viewer, the option price (data-jx-price), the quantity buttons and
-  « buy now ». The form is {% form 'product' %}: the server checks the options, the stock and the
+  the gallery and its picture viewer, the option price (data-jx-price), the stock line of the
+  options chosen, the quantity buttons and « buy now ». The form is {% form 'product' %}: the server checks the options, the stock and the
   price again. The picture column stays in view while the words scroll (desktop).
 {%- endcomment -%}
 {%- liquid
@@ -46,9 +46,36 @@
           {%- if product.compare_at_price > product.price -%}<s class="price__was">{{ product.compare_at_price | money }}</s>{%- endif -%}
         </span>
         {%- if product.available -%}
-          <span class="stock{% if product.stock and product.stock < 6 %} stock--low{% endif %}">
+          {%- liquid
+            comment
+              « Only 3 left » is said of the options chosen: each small count of a choice has its own
+              line, and the platform shows the one of the choice made (data-jx-availability-for).
+            endcomment
+            assign few = ''
+            assign shown = 0
+            if product.options_with_values.size > 0
+              for v in product.variants
+                if v.available and v.inventory_quantity != nil and v.inventory_quantity > 0 and v.inventory_quantity < 6
+                  assign few = few | append: ' ' | append: v.inventory_quantity | append: ':' | append: v.id
+                  if v.id == variant.id
+                    assign shown = v.inventory_quantity
+                  endif
+                endif
+              endfor
+            endif
+            assign few = few | split: ' '
+          -%}
+          <span class="stock{% if product.stock and product.stock < 6 %} stock--low{% endif %}" data-jx-availability{% if shown > 0 %} hidden{% endif %}>
             <span class="stock__dot"></span>{% if product.stock and product.stock < 6 %}{{ 'product.only_left' | t: count: product.stock }}{% else %}{{ 'product.in_stock' | t }}{% endif %}
           </span>
+          {%- if few.size > 0 -%}
+            {%- for left in (1..5) -%}
+              {%- capture ids -%}{%- for one in few -%}{%- assign part = one | split: ':' -%}{%- assign count = part[0] | plus: 0 -%}{%- if count == left %} {{ part[1] }}{% endif -%}{%- endfor -%}{%- endcapture -%}
+              {%- if ids != blank -%}
+                <span class="stock stock--low" data-jx-availability data-jx-availability-for="{{ ids | strip }}" data-jx-left="{{ left }}"{% unless shown == left %} hidden{% endunless %}><span class="stock__dot"></span>{{ 'product.only_left' | t: count: left }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
         {%- else -%}
           <span class="stock stock--out"><span class="stock__dot"></span>{{ 'product.sold_out' | t }}</span>
         {%- endif -%}
