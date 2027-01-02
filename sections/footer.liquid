@@ -1,7 +1,8 @@
 {%- comment -%}
   The footer: the store's words and social links, two menus (the second one is the store's
   policies when none is picked), how to reach the store, the ways to pay it offers today, and
-  the copyright line.
+  the copyright line with the « Cookie settings » link: the privacy policy sends visitors to it
+  (Jenexio's own script opens the window, no JavaScript to write).
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -64,6 +65,7 @@
 
   <div class="page-width site-footer__bottom">
     <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    <button type="button" class="site-footer__cookies" data-open-cookie-prefs>{{ 'footer.cookie_settings' | t }}</button>
     {%- if shop.payment_types.size > 0 -%}
       <ul class="pay-list" role="list" aria-label="{{ 'footer.payments' | t }}">
         {%- for p in shop.payment_types -%}<li>{{ p.name }}</li>{%- endfor -%}

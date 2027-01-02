@@ -10,7 +10,7 @@
   assign first_image = variant.featured_image | default: product.featured_image
   assign images = product.images
 -%}
-<section class="product page-width" data-gallery="{{ s.gallery }}" data-layout="{{ s.layout | default: 'classic' }}">
+<section class="product page-width" data-gallery="{% if images.size > 1 %}{{ s.gallery }}{% else %}below{% endif %}" data-layout="{{ s.layout | default: 'classic' }}">
   {%- form 'product', product, id: 'product-form', class: 'product__grid' -%}
     <div class="product__media" data-jx-gallery>
       <div class="product__main" data-jx-lightbox-open="product-viewer">
